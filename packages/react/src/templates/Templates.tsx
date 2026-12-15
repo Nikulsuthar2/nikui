@@ -97,6 +97,7 @@ export function SettingsPage({
           sections={sections}
           activeHref={activeSection}
           onNavigate={onSectionChange}
+          ariaLabel="Settings sections"
           className="ui-settings-nav"
         />
         <div className="ui-form-sections">{children}</div>
@@ -140,7 +141,9 @@ export function AuthPage({
             ) : undefined
           }
         >
-          {children}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ui-space-16)' }}>
+            {children}
+          </div>
         </Card>
       </div>
     </div>

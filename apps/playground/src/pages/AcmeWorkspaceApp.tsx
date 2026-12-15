@@ -106,7 +106,7 @@ const BOTTOM_ITEMS: NavItem[] = [
   { label: 'Dashboard', icon: <GridIcon />, href: '/dashboard' },
   { label: 'Projects', icon: <FolderIcon />, href: '/projects', badge: 3 },
   { label: 'Settings', icon: <SettingsIcon />, href: '/settings' },
-  { label: 'Sign out', icon: <LockIcon />, href: '/sign-in' },
+  { label: 'Sign in', icon: <LockIcon />, href: '/sign-in' },
 ];
 
 const NAV_SECTIONS: NavSection[] = [

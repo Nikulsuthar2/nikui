@@ -262,3 +262,49 @@ Form patterns
 - Submit button shows loading and disables the form while saving.
 - Anti-patterns: forms without a clear primary action, validation that fires on
   every keystroke, more than two columns of fields.
+
+  ## Card: compact variant
+- Padding 12px, gap 8px between parts. Title 14px 600, description 13px `text-secondary`.
+- Height is determined by content, but use a 2-line description maximum.
+- Media is optional and capped at 40px square, using `radius-control`.
+- Use inside grids of 3 or 4 columns on desktop, 2 on tablet, 1 on mobile.
+- Same border, radius-container, and hover behavior as the default Card.
+  No shadow at rest.
+- Anti-patterns: compact cards with more than 3 metadata items, truncated titles
+  without a tooltip or full text elsewhere, mixing compact and default cards in the
+  same grid.
+
+
+  ## ListView
+A ListView renders a vertical stack of ListItem rows inside one container.
+
+ListView container
+- `radius-container`, 1px `border`, `bg-canvas`. Rows separated by 1px `border`
+  dividers, not gaps. No shadow.
+- Optional header row: column labels 12px `text-secondary`, uppercase, 500 weight.
+- Optional footer: pagination or "Load more" as a ghost Button.
+
+ListItem
+- Height 56px (default) or 44px (compact). Padding 0 16px.
+- Layout: leading (icon or avatar, 32px, `radius-control`), main (title 14px 500,
+  description 13px `text-secondary`, one line), trailing (meta text, Badge, or
+  actions), chevron for navigable rows.
+- Whole row is clickable when navigable. Hover background `bg-subtle`.
+  Focus uses the shared focus-ring inset within the row.
+- Selected row: `accent-subtle` background and a 2px `accent` bar on the left,
+  matching SideNav.
+- Trailing actions are icon-only ghost buttons, visible on hover and always
+  visible on touch devices.
+- Mobile: trailing meta moves under the description, row height grows to fit.
+
+ListItem as detail
+- DetailList variant: label-value pairs in a two-column grid (label 13px
+  `text-secondary`, value 14px `text-primary`), 12px row gap, used on detail pages.
+
+Keyboard and ARIA
+- Navigable rows render as links (<a>), not buttons. Action rows use buttons.
+- Lists use <ul> and <li>. Selectable lists use role="listbox" with
+  aria-selected, and roving tabindex.
+- Anti-patterns: rows with more than 3 trailing items, zebra striping, icons
+  without labels in trailing position, using a Table when a ListView fits (Table
+  is for comparing many columns).

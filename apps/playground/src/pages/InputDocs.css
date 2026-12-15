@@ -11,6 +11,25 @@
   align-items: start;
 }
 
+.docs-compact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ui-space-16);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .docs-compact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .docs-compact-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .docs-input-cell {
   display: flex;
   flex-direction: column;

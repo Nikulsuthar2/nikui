@@ -217,6 +217,7 @@ export interface SideNavProps {
   header?: React.ReactNode;
   footer?: React.ReactNode;
   onNavigate?: (href: string) => void;
+  ariaLabel?: string;
   className?: string;
 }
 
@@ -227,6 +228,7 @@ export function SideNav({
   header,
   footer,
   onNavigate,
+  ariaLabel = 'Sidebar navigation',
   className = '',
 }: SideNavProps) {
   if (collapsed) {
@@ -242,7 +244,7 @@ export function SideNav({
   }
 
   return (
-    <nav aria-label="Sidebar navigation" className={`ui-sidenav ${className}`.trim()}>
+    <nav aria-label={ariaLabel} className={`ui-sidenav ${className}`.trim()}>
       {header && <div>{header}</div>}
       <div className="ui-sidenav__sections">
         {sections.slice(0, 3).map((section) => (

@@ -263,18 +263,32 @@
   gap: var(--ui-space-24);
 }
 
+.ui-settings-nav {
+  width: 100%;
+  height: auto;
+  border-right: none;
+  border-bottom: var(--ui-elevation-0-border);
+  padding: 0 0 var(--ui-space-12);
+}
+
 @media (min-width: 768px) {
   .ui-settings-layout {
     grid-template-columns: 200px 1fr;
   }
+
+  .ui-settings-nav {
+    border-bottom: none;
+    border-right: var(--ui-elevation-0-border);
+    padding: 0 var(--ui-space-16) 0 0;
+  }
 }
 
 .ui-auth-page {
-  min-height: 100vh;
+  min-height: calc(100vh - var(--ui-space-48));
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--ui-space-24);
+  padding: var(--ui-space-32) var(--ui-space-24);
   background-color: var(--ui-bg-canvas);
 }
 

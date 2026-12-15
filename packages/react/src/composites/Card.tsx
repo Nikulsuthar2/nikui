@@ -4,10 +4,12 @@ import './Card.css';
 
 export type CardVariant = 'default' | 'interactive';
 export type CardSize = 'compact' | 'default';
+export type CardDensity = 'default' | 'compact';
 
 export interface CardProps {
   variant?: CardVariant;
   size?: CardSize;
+  density?: CardDensity;
   media?: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
@@ -23,6 +25,7 @@ export interface CardProps {
 export function Card({
   variant = 'default',
   size = 'default',
+  density = 'default',
   media,
   title,
   description,
@@ -38,18 +41,25 @@ export function Card({
   const classes = [
     'ui-card',
     size === 'compact' ? 'ui-card--compact' : '',
+    density === 'compact' ? 'ui-card--density-compact' : '',
     isInteractive ? 'ui-card--interactive' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
+  const titleTooltip = typeof title === 'string' ? title : undefined;
+
   const content = (
     <>
       {media && <div className="ui-card__media">{media}</div>}
       {(title || description) && (
         <div className="ui-card__header">
-          {title && <h3 className="ui-card__title">{title}</h3>}
+          {title && (
+            <h3 className="ui-card__title" title={titleTooltip}>
+              {title}
+            </h3>
+          )}
           {description && <p className="ui-card__description">{description}</p>}
         </div>
       )}

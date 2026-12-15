@@ -118,9 +118,14 @@
   display: inline-flex;
   align-items: center;
   padding: calc(var(--ui-space-4) * 0.75); /* 3px */
-  background-color: var(--ui-bg-subtle);
+  background-color: var(--ui-bg-hover);
+  border: var(--ui-elevation-0-border);
   border-radius: var(--radius-control);
   width: fit-content;
+}
+
+[data-theme='dark'] .ui-tabs-track {
+  background-color: var(--ui-bg-subtle);
 }
 
 .ui-tabs-track--full {
