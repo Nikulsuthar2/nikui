@@ -1,5 +1,8 @@
 import React from 'react';
+import { ErrorText, Spinner, type ErrorTextProps } from './Primitives';
 import './Button.css';
+
+export { ErrorText, type ErrorTextProps };
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -23,67 +26,6 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   trailingIcon?: React.ReactNode;
   /** Forces a visual state for documentation/inspection purposes. */
   forcedState?: ButtonVisualState;
-}
-
-export interface ErrorTextProps extends React.HTMLAttributes<HTMLSpanElement> {
-  children: React.ReactNode;
-}
-
-function WarningIcon() {
-  return (
-    <svg
-      className="ui-error-text__icon"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 5v3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="8" cy="11" r="0.75" fill="currentColor" />
-    </svg>
-  );
-}
-
-/**
- * Separate error message rendered below a control, outside its box.
- */
-export function ErrorText({ children, className = '', ...props }: ErrorTextProps) {
-  return (
-    <span className={`ui-error-text ${className}`.trim()} role="alert" {...props}>
-      <WarningIcon />
-      <span>{children}</span>
-    </span>
-  );
-}
-
-function LoadingSpinner() {
-  return (
-    <svg
-      className="ui-btn__spinner"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle
-        cx="8"
-        cy="8"
-        r="6"
-        stroke="currentColor"
-        strokeOpacity="0.25"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M14 8a6 6 0 0 0-6-6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -153,7 +95,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onKeyDown={handleKeyDown}
         {...props}
       >
-        {loading && <LoadingSpinner />}
+        {loading && <Spinner />}
         {!loading && leadingIcon && (
           <span className="ui-btn__icon" aria-hidden="true">
             {leadingIcon}

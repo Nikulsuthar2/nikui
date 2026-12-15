@@ -1,0 +1,61 @@
+/* Textarea component styles — reuses Input field classes/tokens */
+
+.ui-textarea {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-weight: var(--ui-font-weight-regular);
+  outline: none;
+  resize: none;
+  min-height: calc(var(--ui-line-height-14) * 3 + var(--ui-space-16));
+}
+
+.ui-textarea--resizable {
+  resize: vertical;
+}
+
+.ui-textarea::placeholder {
+  color: var(--ui-text-secondary);
+}
+
+.ui-textarea:disabled {
+  cursor: not-allowed;
+}
+
+.ui-input-field--sm .ui-textarea {
+  padding: var(--ui-space-8) var(--ui-space-12);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+}
+
+.ui-input-field--md .ui-textarea {
+  padding: var(--ui-space-8) var(--ui-space-12);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+}
+
+.ui-input-field--lg .ui-textarea {
+  padding: var(--ui-space-12) var(--ui-space-16);
+  font-size: var(--ui-font-size-16);
+  line-height: var(--ui-line-height-16);
+  min-height: calc(var(--ui-line-height-16) * 3 + var(--ui-space-24));
+}
+
+.ui-textarea-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ui-space-12);
+}
+
+.ui-textarea-count {
+  margin-left: auto;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  color: var(--ui-text-secondary);
+  white-space: nowrap;
+}

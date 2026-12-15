@@ -1,0 +1,154 @@
+/* Avatar, AvatarGroup, Alert, Skeleton — tokens only */
+
+.ui-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--ui-bg-subtle);
+  border: var(--ui-elevation-0-border);
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-weight: var(--ui-font-weight-semibold);
+  user-select: none;
+}
+
+.ui-avatar--circle {
+  border-radius: 999px;
+}
+
+.ui-avatar--rounded {
+  border-radius: var(--radius-control);
+}
+
+.ui-avatar--24 {
+  width: var(--ui-space-24);
+  height: var(--ui-space-24);
+  font-size: var(--ui-font-size-12);
+}
+
+.ui-avatar--32 {
+  width: var(--ui-space-32);
+  height: var(--ui-space-32);
+  font-size: var(--ui-font-size-12);
+}
+
+.ui-avatar--40 {
+  width: calc(var(--ui-space-32) + var(--ui-space-8));
+  height: calc(var(--ui-space-32) + var(--ui-space-8));
+  font-size: var(--ui-font-size-14);
+}
+
+.ui-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ui-avatar-group > .ui-avatar + .ui-avatar {
+  margin-left: calc(var(--ui-space-8) * -1);
+  box-shadow: 0 0 0 calc(var(--ui-space-4) / 2) var(--ui-bg-canvas);
+}
+
+/* ==========================================================================
+   Alert / Banner
+   ========================================================================== */
+
+.ui-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ui-space-12);
+  padding: var(--ui-space-12) var(--ui-space-16);
+  border-radius: var(--radius-container);
+  border: var(--ui-elevation-0-border);
+  background-color: var(--ui-bg-subtle);
+  font-family: var(--ui-font-sans);
+}
+
+.ui-alert--success {
+  border-color: color-mix(in srgb, var(--ui-success) 45%, var(--ui-border));
+  background-color: color-mix(in srgb, var(--ui-success) 8%, var(--ui-bg-canvas));
+}
+
+.ui-alert--danger {
+  border-color: color-mix(in srgb, var(--ui-danger) 45%, var(--ui-border));
+  background-color: color-mix(in srgb, var(--ui-danger) 8%, var(--ui-bg-canvas));
+}
+
+.ui-alert__left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-12);
+  min-width: 0;
+}
+
+.ui-alert__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: calc(var(--ui-space-4) / 2);
+  color: var(--ui-text-secondary);
+}
+
+.ui-alert--success .ui-alert__icon {
+  color: var(--ui-success);
+}
+
+.ui-alert--danger .ui-alert__icon {
+  color: var(--ui-danger);
+}
+
+.ui-alert__title {
+  margin: 0;
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-text-primary);
+}
+
+.ui-alert__description {
+  margin: calc(var(--ui-space-4) / 2) 0 0;
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  color: var(--ui-text-secondary);
+}
+
+/* ==========================================================================
+   Skeleton
+   ========================================================================== */
+
+.ui-skeleton {
+  display: block;
+  background-color: var(--ui-bg-hover);
+  border-radius: var(--radius-control);
+  animation: ui-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.ui-skeleton--circle {
+  border-radius: 999px;
+}
+
+.ui-skeleton--rect {
+  border-radius: var(--radius-container);
+}
+
+@keyframes ui-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton {
+    animation: none;
+  }
+}

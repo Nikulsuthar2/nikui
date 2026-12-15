@@ -1,310 +1,482 @@
 # Design System: [YourName UI]
 
-## Philosophy
-[YourName UI] is [1 sentence: e.g., "calm, dense, and precise, built for long work sessions"].
-Name 3–5 principles and make each one testable:
-1. **Structure over decoration.** Hierarchy comes from spacing, type size, and weight, not from color or shadows.
-2. **One accent.** Only one brand color is used for interactive emphasis. Everything else is neutral.
-3. **Borders before shadows.** Elevation is shown with 1px borders. Shadows are allowed only on floating layers (menus, dialogs).
-4. **Density by default.** Comfortable spacing on a 4px grid. Never pad things just to fill space.
-5. **Motion explains state.** Animations last 120–200ms, use ease-out, and only confirm a change. No decorative motion.
+## 1. Philosophy
+[YourName UI] is calm, precise, and neutral. Hierarchy comes from spacing,
+type, and weight rather than color or decoration. Monochrome controls with a
+single accent keep the interface quiet, so the content stays in focus.
 
-## Tokens (the only source of values)
-- Color: neutral scale of 11 steps (50–950), 1 accent scale, semantic roles (`surface`, `surface-raised`, `border`, `text-primary`, `text-muted`, `focus-ring`, `danger`, `success`). Components use roles, never raw hex.
-- Type: one sans-serif family, one mono family. Scale: 12, 14, 16, 20, 24, 32. Weights: 400, 500, 600 only.
-- Radius: one value for controls (6px) and one for containers (10px). No other radii.
-- Spacing: 4px base. Allowed steps: 4, 8, 12, 16, 24, 32, 48.
-- Elevation: 3 levels, defined as border + optional shadow token.
+### Principles
+1. **Structure over decoration.** Hierarchy comes from spacing, type size, and
+   weight. Never from gradients, glow, or ornament.
+2. **Monochrome first, one accent.** Primary actions are near-black (inverted in
+   dark mode). Blue is reserved for the accent uses listed in section 3.
+3. **Borders before shadows.** Resting surfaces use a 1px border. Only floating
+   layers (popovers, menus, dialogs, toasts) add a soft shadow.
+4. **Density by default.** Compact but comfortable. Spacing sits on a 4px grid.
+   Never pad content just to fill space.
+5. **Motion explains state.** Motion confirms a change and never decorates.
+   Durations are 70 to 250ms. Everything respects reduced motion.
+6. **Every state is designed.** Default, hover, active, focus-visible, disabled,
+   loading, and error are all specified for every interactive component.
+7. **Accessible by default.** Keyboard support and correct ARIA come with the
+   component, not as an afterthought.
 
-## Anti-patterns (never do these)
-- Purple/blue gradients, gradient text, or gradient backgrounds on containers
-- Glassmorphism or blur unless explicitly requested
-- Emoji used as icons (use one consistent icon set, stroke width 1.5 or 2)
-- Rounded-xl or pill shapes applied to everything by default
-- Centered hero + three feature cards template layouts in library docs
-- Lorem ipsum or fake round-number stats in examples; use realistic content
-- Hardcoded hex, px, or ms values inside components
-- Shadows on resting cards
-- Equal padding on every container regardless of content
+## 2. Tokens (the only source of values)
+Components reference semantic roles only. No raw hex, px, or ms values appear
+inside component code.
 
-## Every component must define
-- Default, hover, active, focus-visible, disabled, loading, and error states
-- Keyboard behavior and ARIA roles
-- Minimum touch target 36px (24px only for dense tables, noted explicitly)
-- A usage example with realistic data, and a "when not to use this" note
+### Color
+```
+Light mode
+  bg-canvas        #FFFFFF   page background, inputs, cards
+  bg-subtle        #F5F5F7   cards, secondary buttons, track backgrounds
+  bg-hover         #E8E8ED   hover on subtle surfaces
+  border           #D2D2D7   1px dividers and outlines
+  text-primary     #1D1D1F   body text, primary button fill
+  text-secondary   #6E6E73   captions, helper text, inactive tabs
+  accent           #0A84FF   links, toggles, selected states, focus accents
+  accent-subtle    #E5F1FF   selected row, active nav item, ghost hover
+  focus-ring       rgba(10, 132, 255, 0.45)   3px halo around focus
+  danger           #FF3B30   destructive buttons, error text and borders
+  success          #34C759   confirmations only
 
-## Error state
-- Error is a prop (`error`), not a variant. It sets `aria-invalid="true"` and
-  keeps the button's own label and fill unchanged.
-- The error message renders as a separate `<ErrorText>` element below the
-  button, in `danger` text at 12px, with a small warning icon.
-- Red is never used for a button's border or fill in error. Red is reserved
-  for `danger` buttons and error text.
-- Retry is a separate action. The button doesn't rename itself to "Retry."
+Dark mode (override the same roles)
+  bg-canvas        #000000
+  bg-subtle        #1C1C1E
+  bg-hover         #2C2C2E
+  border           #38383A
+  text-primary     #F5F5F7
+  text-secondary   #98989D
+  primary button   white fill, black text (inverted)
+```
 
-## Motion
-- Press: translateY(2px) on :active, 70ms in, 180ms out with a slight spring.
-- Reduced motion: no transform, no transition.
+### Typography
+- Family: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif`
+- Scale: 12, 13, 14, 16, 18, 20, 24, 32px
+- Weights: 400, 500, 600 only
+- Minimum body size: 14px. Helper and meta text: 12 to 13px.
 
-## Radius
-- Two roles only: `radius-control` (buttons, inputs, chips) and
-  `radius-container` (cards, dialogs, popovers).
-- Shape presets set both tokens together: capsule, rounded (default), square,
-  sharp. The root element's data-shape attribute selects the preset.
-- Components never hardcode a radius value.
+### Spacing
+4px base. Allowed steps: 4, 8, 12, 16, 24, 32, 48.
+
+### Radius (two roles, set by a preset)
+| Preset            | `--radius-control` | `--radius-container` |
+|-------------------|--------------------|----------------------|
+| capsule           | 999px              | 24px                 |
+| rounded (default) | 10px               | 14px                 |
+| square            | 6px                | 8px                  |
+| sharp             | 0px                | 0px                  |
+
+- `radius-control`: buttons, inputs, chips, nav items.
+- `radius-container`: cards, dialogs, popovers, menus.
+- Presets are selected by `data-shape` on the root element.
+- Components never hardcode a radius.
 - Nested containers use a radius 4px smaller than their parent.
+- Badges are always capsule, regardless of preset.
 
-## Input
-- Anatomy: label above, field, helper text or ErrorText below. Clear button
+### Elevation
+- Level 0 (resting): `bg-canvas` or `bg-subtle` with a 1px `border`. No shadow.
+- Level 1 (floating): 1px `border` plus a soft shadow. Used by Popover, Select
+  menu, DropdownMenu, Toast, Dialog, Sheet.
+- No shadows on resting cards, buttons, inputs, or tabs.
+
+### Motion
+- Press: `translateY(2px)` on `:active` over 70ms. Return over 180ms with
+  `cubic-bezier(0.34, 1.4, 0.64, 1)`.
+- Standard transitions: 200ms, `cubic-bezier(0.25, 0.1, 0.25, 1)`.
+- Segmented indicator: 250ms, `cubic-bezier(0.32, 0.72, 0, 1)`.
+- Enter and exit: fades and small rises of 4 to 8px, 150 to 240ms.
+- Under `prefers-reduced-motion`: no transforms, no transitions.
+
+### Focus
+- One shared focus style for every interactive element: a 3px `focus-ring`
+  halo outside the control, shown only on `:focus-visible`.
+- Never a solid outline in blue or any other color.
+
+## 3. Accent rules
+Blue (`accent`) appears only in these places:
+- Ghost buttons and inline links
+- The on-state of Switch, Checkbox, and Radio
+- Selected rows, active nav items, selected options, and the Select checkmark
+- Focus halos
+- Slider filled track and progress fill
+
+Primary buttons are never blue. Destructive actions use `danger`, not blue.
+
+## 4. Error pattern (shared)
+- Error is a prop (`error`), not a variant. It sets `aria-invalid="true"`.
+- The control keeps its label, fill, and normal look in error.
+- The message renders as `<ErrorText>` below the control: `danger` text,
+  12px, with a 16px warning icon.
+- Red is never used for a control's border or fill in error. Red is reserved
+  for `danger` buttons and error text.
+- Retry is a separate action. A button never renames itself to "Retry".
+- Grid cell height stays the same between default and error, so layout doesn't
+  shift.
+
+## 5. Shared primitives
+- `Label`: 14px 500, `text-primary`. Always visible. Never a placeholder.
+- `HelperText`: 12 to 13px, `text-secondary`.
+- `ErrorText`: the error pattern above.
+- `Spinner`: used inside Button and loading states.
+- `FocusRing`: the shared focus style, applied via one class or token.
+
+## 6. Components
+
+### 6.1 Button
+- Variants:
+  - **primary**: `text-primary` fill, white text. Hover `#333336` in light mode.
+    Active scales to 0.98. Capsule by default in the Apple preset.
+  - **secondary**: `bg-subtle` fill, `text-primary` text. Hover `bg-hover`.
+  - **ghost**: no fill, `accent` text. Hover `accent-subtle`.
+  - **danger**: `danger` fill, white text. Destructive actions only.
+- States: default, hover, active (press effect), focus-visible, disabled,
+  loading, error.
+- Disabled: 40% opacity on the variant's own colors. No new gray.
+- Loading: Spinner plus label such as "Saving…". Button stays focusable and
+  sets `aria-busy="true"`.
+- Sizes: sm (min 36px height), md (36px), lg (44px). Sizes change only height,
+  padding, and font size.
+- Icon-only buttons: require `aria-label`, show hover surface and focus halo.
+- Props: `variant`, `size`, `radius`, `loading`, `error`, `disabled`, `type`
+  (default `button`), `icon`.
+- Keyboard: Tab and Shift+Tab move focus. Enter and Space activate unless
+  disabled or loading.
+- ARIA: `aria-busy` when loading, `aria-invalid` when error.
+- When not to use: navigation between routes or to external URLs (use a link),
+  multiple primary buttons in one section, icon-only buttons without a label.
+
+### 6.2 Input (and TextField)
+- Anatomy: Label above, field, HelperText or ErrorText below. Clear button
   inside the field's right edge, visible only when the field has a value.
-- Shape: uses `radius-control`. Height and font size change with `size`
-  (sm, md, lg). Nothing else changes between sizes.
-- Field: 1px `border` at rest, `bg-canvas` fill. Hover darkens the border to
-  `text-secondary`. Focus uses the shared 3px `focus-ring`, not a solid outline.
-- Error: `error` prop sets `aria-invalid="true"` and a `danger` border. The
-  message renders as <ErrorText> below the field. Label and value stay unchanged.
-- Disabled: 40% opacity on the field and label. Readonly: no border change on
-  hover, text selectable, no clear button.
-- Minimum height 36px for md. Font size 14px minimum.
-- Anti-patterns: floating labels that move on focus, placeholder text used
-  as the label, red fill inside the field, shadows at rest.
+- Field: `radius-control`, 1px `border`, `bg-canvas`. Hover darkens the border
+  to `text-secondary`. Focus uses the shared focus-ring.
+- Sizes: sm, md (min 36px height), lg. Font 14px minimum.
+- States: default, hover, focus-visible, filled, disabled (40% opacity), readonly
+  (no hover change, selectable text, no clear button), error.
+- Props: `label`, `helperText`, `errorText`, `size`, `radius`, `disabled`,
+  `readOnly`, `clearable`, `error`, `value`, `onChange`.
+- Clear button: `aria-label` such as "Clear email", visible focus ring.
+- Keyboard: Escape clears when clearable. Label associated via `htmlFor` and `id`.
+- Anti-patterns: floating labels that move on focus, placeholder used as the
+  label, red fill inside the field, shadows at rest.
 
-  ## Checkbox, Radio, Switch
-- Accent blue fills only the checked or on state. Unchecked and off states use
-  `bg-canvas` with a 1px `border`, never blue.
-- Checkbox uses `radius-control` at a smaller scale (4px). Radio is a full circle.
-  Switch is a capsule track with a white thumb, 2px inset.
-- Sizes: sm 16px, md 20px, lg 24px for checkbox and radio. Switch: 32x20 (md).
-- Focus uses the shared 3px `focus-ring` around the control.
-- Label sits to the right, 14px minimum, and is clickable. Hit area is at least 36px tall.
-- Error uses the shared error pattern: `aria-invalid="true"` on the control and
-  <ErrorText> below the group. The control's color does not change in error.
-- Disabled: 40% opacity on control and label.
-- Switch changes state immediately. Use no motion beyond a 150ms thumb slide, disabled under reduced motion.
-- Anti-patterns: blue on unchecked controls, checkbox used for a single immediate
-  on/off action (use Switch), label-less controls.
+### 6.3 Textarea
+- Same field styling as Input. Auto-grow option, optional character count.
+- Minimum 3 lines. Resize handle hidden unless `resizable` is set.
 
-## Select
-- Trigger uses the same field styling as Input: `radius-control`, 1px `border`,
-  `bg-canvas`, same height and sizes as Input.
-- Chevron icon at the right edge, `text-secondary`, 16px.
-- Menu is a popover using `radius-container` with a 1px `border` and a soft shadow.
-  This is the only floating layer where a shadow is allowed on Select.
-- Options: 36px tall, 14px text, `accent-subtle` background for the highlighted
-  option, a checkmark in `accent` for the selected option.
-- Menu max height 280px, scrolls internally.
-- Placeholder is shown in `text-secondary` when no value is selected.
-- Error and disabled behave exactly as Input.
-- Anti-patterns: native <select> styling that doesn't match the system, menus
-  without keyboard support, shadows on the trigger.
+### 6.4 Checkbox, Radio, Switch
+- Blue fills only the checked or on state. Unchecked uses `bg-canvas` with a
+  1px `border`.
+- Checkbox: 4px radius at 16, 20, or 24px. Indeterminate state supported.
+- Radio: full circle, grouped in RadioGroup with arrow-key navigation.
+- Switch: capsule track, white thumb with 2px inset, role `switch`,
+  `aria-checked`. Thumb slides 150ms, disabled under reduced motion. Switch
+  takes effect immediately, so use it for on/off actions. Use Checkbox for form
+  choices.
+- Label sits to the right, clickable, and the hit area is at least 36px tall.
+- Keyboard: Space toggles checkbox and switch. Arrow keys move in RadioGroup.
+- Anti-patterns: blue on unchecked controls, label-less controls, Checkbox used
+  for a single immediate on/off action.
 
-## Card
-- Container: `radius-container`, `bg-subtle` or `bg-canvas`, 1px `border`.
-  No shadow at rest.
-- Padding 16px (compact), 24px (default). Gap between sections 16px.
-- Anatomy: optional media, header (title in 16px 600, description in 14px
-  `text-secondary`), body, footer (actions aligned right).
-- Interactive cards (the whole card is a link) get a hover border change to
-  `text-secondary` and the shared focus-ring. Never a hover shadow.
-- Nested elements inside a card use `radius-control`, and any inner container
-  uses a radius 4px smaller than the card.
-- Anti-patterns: cards inside cards, shadows at rest, equal padding regardless
-  of content, decorative gradients.
+### 6.5 Select
+- Trigger uses Input field styling and sizes. Chevron at right, 16px,
+  `text-secondary`.
+- Menu: Popover with `radius-container`, 1px `border`, soft shadow. Max height
+  280px, scrolls internally.
+- Options: 36px tall, 14px text. Highlighted option uses `accent-subtle`.
+  Selected option shows an `accent` checkmark.
+- Searchable option: filter input at the top of the menu.
+- Keyboard follows the ARIA combobox pattern: Enter or Space opens, arrows move,
+  Enter selects, Escape closes and returns focus to the trigger. Use
+  `role="listbox"` and `aria-activedescendant`.
+- Anti-patterns: native `<select>` styling that doesn't match the system, shadows
+  on the trigger.
 
-## Dialog and Sheet
-- Dialog: centered, `radius-container`, max width 480px, 1px `border`, and the
-  only place where elevation uses both a border and a shadow.
-- Sheet: slides from the right (or bottom on small screens), full height, no
-  radius on the edge touching the viewport.
-- Backdrop: `text-primary` at 40% opacity. No blur.
-- Header: title 18px 600. Close button as icon-only ghost, top right, with aria-label "Close".
-- Footer: actions right-aligned, primary button last. Destructive dialogs put
-  the danger button on the right and a secondary cancel button on the left.
-- Open motion: 200ms fade and 4px rise for dialog, 240ms slide for sheet.
-  Disabled under reduced motion.
-- Focus is trapped while open and returns to the trigger on close.
-- Escape closes unless the dialog is blocking (e.g., unsaved changes).
-- Anti-patterns: dialogs stacked on dialogs, close button as the primary action,
-  destructive confirm with a blue primary button.
+### 6.6 Combobox and TagInput
+- Combobox: searchable Select that allows free text. Same keyboard model.
+- TagInput: typed values become removable chips (capsule, `bg-subtle`).
+  Backspace removes the last tag.
 
-## Tabs
-- Horizontal list with a 1px `border` underline on the container. Active tab
-  has a 2px `text-primary` underline, not blue.
-- Tab text 14px, 500 weight. Inactive is `text-secondary`, active is `text-primary`.
-- Tab height 36px. Gap between tabs 4px.
-- Sliding underline animates 200ms, disabled under reduced motion.
-- Tabs switch content without a page reload. Content area uses no border of its own.
-- Anti-patterns: tabs used for page navigation (use links), more than 6 tabs
-  without an overflow menu, blue underline.
+### 6.7 Card
+- Container: `radius-container`, `bg-subtle` or `bg-canvas`, 1px `border`,
+  no shadow at rest.
+- Density:
+  - **default**: padding 24px, gap 16px.
+  - **compact**: padding 12px, gap 8px. Title 14px 600, description 13px,
+    maximum 2 lines. Media capped at 40px.
+- Anatomy: optional media, header (title 16px 600, description 14px
+  `text-secondary`), body, footer (actions right-aligned).
+- Interactive variant: whole card is one link. Hover changes the border to
+  `text-secondary`. Shared focus-ring. Never a hover shadow.
+- Compact titles truncate to one line with ellipsis, with the full title in
+  a tooltip.
+- Anti-patterns: cards inside cards, shadows at rest, mixing compact and default
+  cards in one grid, more than 3 metadata items on a compact card.
 
-## Badge
-- Pill shape (capsule) regardless of the radius preset. Badges are labels, not controls.
-- Height 20px, padding 0 8px, 12px 500 weight.
-- Variants: neutral (`bg-subtle`, `text-primary`), accent (`accent-subtle`,
-  `accent` text), success (`success` text on a light tint), danger (`danger` text
-  on a light tint). No solid-filled badges.
-- Badges are non-interactive. Never use a badge as a button.
-- Anti-patterns: colored backgrounds that compete with buttons, badges with more
-  than three words, badges without text (use a dot with an aria-label instead).
+### 6.8 ListView and ListItem
+- ListView: one container with `radius-container` and 1px `border`. Rows are
+  separated by 1px dividers, not gaps. Optional header with 12px uppercase
+  labels and optional footer.
+- ListItem: 56px (default) or 44px (compact). Padding 0 16px.
+  Layout: leading (icon or avatar, 32px), main (title 14px 500, description
+  13px `text-secondary`), trailing (meta, Badge, or actions), chevron when
+  navigable.
+- Navigable rows are links. Hover uses `bg-subtle`. Focus uses the inset focus-ring.
+- Selected row: `accent-subtle` background with a 2px `accent` bar on the left.
+- Trailing actions are icon-only ghost buttons. Visible on hover, always visible
+  on touch.
+- Mobile: meta moves under the description and row height grows.
+- Selectable mode: Checkbox in the leading slot, Shift-click range select, and a
+  "N selected" bar above the list.
+- DetailList: label-value pairs in a two-column grid. Label 13px
+  `text-secondary`, value 14px `text-primary`, 12px row gap.
+- Anti-patterns: more than 3 trailing items, zebra striping, icon-only trailing
+  items without labels, a Table where a ListView fits.
 
-## Toast
-- Container: `radius-container`, `bg-canvas`, 1px `border`, soft shadow (floating layer).
-- Anatomy: icon (16px, semantic color), title 14px 600, optional description
-  14px `text-secondary`, optional action button (ghost), close button icon-only.
-- Position: bottom right on desktop, top center on mobile. Stack up to 3 visible.
-- Auto-dismiss after 5s for success and info, never for error or action toasts.
-- Enter: 200ms fade and 8px rise. Exit: 150ms fade. Disabled under reduced motion.
-- Announced with role="status" for success and info, role="alert" for error.
-- Anti-patterns: toasts for critical errors that need a decision (use a Dialog),
-  stacked toasts beyond 3, colored full-bleed backgrounds.
+### 6.9 Table
+- Use only for comparing many fields. Sortable headers, row selection, sticky
+  header. Horizontal scroll inside its own container, never the page.
+- Rows 44px. Cell padding 12px 16px.
 
-## Tabs: segmented variant
-- Track: `bg-subtle`, `radius-control`, 3px inner padding, inline-flex.
-  Tabs sit inside the track, so the track is the visual boundary.
-- Indicator: one absolutely positioned element behind the tabs. It uses
-  `bg-canvas` with a 1px `border` in light mode, and a raised `bg-hover`
-  surface in dark mode. It has no shadow (shadows stay reserved for floating
-  layers).
-- The indicator moves to the active tab by reading that tab's offsetLeft and
-  offsetWidth and writing them to CSS variables. Transition: transform and
-  width over 250ms, `cubic-bezier(0.32, 0.72, 0, 1)`.
-- Active label: `text-primary`, 500 weight. Inactive: `text-secondary`.
-- Tab height 32px (md), 36px (lg). Both meet the 36px touch target through
-  padding on the hit area.
-- Under prefers-reduced-motion the indicator jumps without a transition.
-- Keyboard: roving tabindex. Arrow keys move and select. Home and End jump.
-- Anti-patterns: blue indicator, shadow on the indicator, more than 5 segments
-  (use a Select instead), segmented control used for page navigation.
+### 6.10 Pagination
+- Previous, next, and numbered ghost buttons. Current page uses `accent-subtle`
+  with `accent` text. Shows "Page 3 of 12" for screen readers.
 
-  ## Navigation
-Shell responsive rules:
-- Below 768px: TopBar at top, BottomNav at bottom (safe-area padded).
-- 768px to 1199px: TopBar plus NavRail (icon and short label, 72px wide).
-- 1200px and up: TopBar plus SideNav (expanded, 248px wide, with sections).
-- Below 768px, the SideNav content opens inside a Drawer (a Sheet from the left).
+### 6.11 Tabs
+- Two variants, set by `variant`.
+- **underline** (default): container has a 1px `border` at the bottom. Active
+  tab has a 2px `text-primary` underline, not blue. Tab text 14px 500. Inactive
+  is `text-secondary`. Height 36px, gap 4px. Underline slides 200ms.
+- **segmented**: track uses `bg-subtle` (or `bg-hover` with 1px `border` for
+  contrast on subtle cards), `radius-control`, 3px inner padding. One absolutely
+  positioned indicator sits behind the active tab. Indicator is `bg-canvas` with
+  a 1px `border` in light mode, `bg-hover` in dark mode, with no shadow. It moves
+  by reading the active tab's offsetLeft and offsetWidth into CSS variables.
+  Transition 250ms. Heights 32px (md) and 36px (lg). Use 2 to 5 segments. Use a
+  Select above 5 segments.
+- Both: roving tabindex, arrow keys move and select, Home and End jump to the
+  ends, disabled tabs are skipped at 40% opacity. Follow the WAI-ARIA tabs pattern
+  (`role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, `role="tabpanel"`).
+- Anti-patterns: tabs used for page navigation (use links), blue indicator,
+  shadow on the indicator, more than 6 tabs without overflow.
 
-TopBar (AppBar)
-- Height 56px, `bg-canvas`, 1px `border` bottom. No shadow, even when scrolled.
-- Left: optional back button (ghost icon, aria-label "Back") or logo.
-- Center or left: title, 16px 600.
-- Right: up to 3 icon-only ghost buttons, each with an aria-label, plus an
-  optional primary Button. Never more than one primary.
+### 6.12 Badge
+- Always capsule. 20px height, 0 8px padding, 12px 500 text.
+- Variants: neutral (`bg-subtle`), accent (`accent-subtle` with `accent` text),
+  success (`success` text on a light tint), danger (`danger` text on a light tint).
+  No solid-filled badges.
+- Non-interactive. Dot variant requires `aria-label` when there's no text.
+- Anti-patterns: badges as buttons, more than three words, colored backgrounds
+  that compete with buttons.
 
-BottomNav
-- 3 to 5 items. Icon 24px at stroke 1.5, label 12px 500 always visible.
-- Active item: icon and label in `text-primary`, with an `accent-subtle` pill
-  behind the icon (Material style). Inactive: `text-secondary`.
-- Height 64px plus env(safe-area-inset-bottom). `bg-canvas`, 1px top `border`.
-- Badges use the Badge component, positioned on the icon's top right.
-- Anti-patterns: more than 5 items, icon-only items without labels, hiding
-  labels when active.
+### 6.13 Avatar and AvatarGroup
+- Circle or `radius-control`. Sizes 24, 32, 40px. Initials fallback on `bg-subtle`.
+- AvatarGroup overlaps by 8px, shows "+N" when there are more.
 
-SideNav and NavRail
-- Items are 36px tall, 14px text. Active item: `accent-subtle` background
-  using `radius-control`, `text-primary` text, and a 2px `accent` bar on the left.
-- Sections have a 12px `text-secondary` uppercase header. Maximum 3 sections.
-- Collapsed NavRail shows icon plus a 11px label, with a tooltip on hover and focus.
-- Nested items: indent 12px, no more than one nesting level.
+### 6.14 Alert / Banner
+- Inline, stays in the page flow. `radius-container`, 1px `border`, no shadow.
+- Variants: info (neutral), success, danger. Icon, title, optional description,
+  optional action Button.
+- Use for persistent messages such as "Your trial ends in 3 days". Use Toast for
+  temporary feedback.
 
-Drawer
-- Built on Sheet. Opens from the left, full height, width 280px.
-- Focus trapped, Escape closes, focus returns to the trigger.
-- Backdrop uses the same 40% opacity as Dialog.
+### 6.15 Toast and Toaster
+- Container: `radius-container`, `bg-canvas`, 1px `border`, soft shadow.
+- Anatomy: icon, title 14px 600, optional description, optional ghost action,
+  icon-only close button.
+- Position: bottom right on desktop, top center on mobile. Stack up to 3, queue
+  the rest.
+- Auto-dismiss after 5s for success and info. Never for error or action toasts.
+  Pause on hover and focus.
+- API: `toast.success(title, options)`, `toast.error`, `toast.info`,
+  `toast.dismiss(id)`.
+- Enter 200ms fade with 8px rise. Exit 150ms fade.
+- Announced with `role="status"` for success and info, `role="alert"` for error.
+- Anti-patterns: toasts for decisions (use Dialog), more than 3 visible, full-bleed
+  colored backgrounds.
 
-Keyboard and ARIA
-- Nav wraps items in <nav aria-label>. The current page uses aria-current="page".
-- BottomNav items are links, not tabs. Do not use role="tablist" for navigation.
-- Anti-patterns: a hamburger menu on desktop when the SideNav fits, the BottomNav
-  and SideNav both visible at once.
+### 6.16 Skeleton and Spinner
+- Skeleton matches the shape of cards, list rows, and text. Pulses slowly with
+  reduced-motion fallback to a static fill.
+- Spinner is a 16px stroke icon, standalone and inside Button.
 
-## AppShell
-- CSS grid: navigation column (0, 72, or 248px) plus main content column.
-  TopBar spans the full width. BottomNav is fixed at the bottom on mobile.
-- Content gutter: 16px below 768px, 24px from 768px, 32px from 1200px.
-- Content max width: 1120px for pages, 720px for forms and settings.
-  Set by a `width` prop on the page template, not by the shell.
-- The main region is the only scrolling area. The TopBar and SideNav stay fixed.
-- Anti-patterns: the page setting its own gutters or max width, nested scroll
-  containers, a fixed-height shell that clips content on small screens.
+### 6.17 Tooltip
+- Short labels for icon-only controls. Appears on hover and focus after 300ms,
+  hides on blur and Escape. `radius-control`, `text-primary` background inverted
+  for contrast, 12px text.
+- Linked with `aria-describedby`.
 
+### 6.18 Popover, DropdownMenu, ContextMenu
+- Popover: floating, `radius-container`, border plus soft shadow, anchored to a
+  trigger, closes on Escape and outside click, returns focus to the trigger.
+- DropdownMenu: `role="menu"` with `menuitem` items, arrow key navigation,
+  Enter activates, optional danger item at the bottom with `danger` text.
+- ContextMenu: same as DropdownMenu, opened by right-click or Shift+F10.
 
-## PageHeader
-- Title 24px 600 (20px on mobile). Description 14px `text-secondary`, max 2 lines.
-- Breadcrumb above the title, 13px `text-secondary`, with `/` separators.
-- Actions right-aligned on desktop, stacked below the description on mobile.
-- Bottom spacing 24px before the first content block.
+### 6.19 Dialog and Sheet
+- Dialog: centered, `radius-container`, max width 480px, border plus shadow.
+  Enter 200ms fade with 4px rise.
+- Sheet: slides from right (or bottom on small screens), full height, no radius
+  on the edge that touches the viewport. Enter 240ms slide.
+- Backdrop: `text-primary` at 40% opacity, no blur.
+- Header: title 18px 600. Close button icon-only ghost, top right, `aria-label="Close"`.
+- Footer: actions right-aligned, primary last. Destructive dialogs put the danger
+  button on the right and a secondary cancel on the left.
+- Focus trapped while open, restored to the trigger on close. `role="dialog"`,
+  `aria-modal="true"`, `aria-labelledby`.
+- Escape and backdrop close unless `dismissible` is false (for example, unsaved changes).
+- Anti-patterns: stacked dialogs, a close button as the primary action, a blue
+  primary button on a destructive confirm.
 
-## Page templates
-Templates live in a `templates` folder and contain no new styles. Each template
-receives its data as props, so you can swap the content.
+### 6.20 Stepper
+- Numbered steps: complete (check in `accent`), current (`text-primary` ring),
+  upcoming (`text-secondary`). Labels below the step markers.
 
-- DashboardPage: PageHeader, a row of 3 to 4 stat cards, then a 2-column grid
-  of Cards (1 column below 768px). Stat cards have a value (24px 600), a label
-  (13px `text-secondary`), and an optional delta badge.
-- SettingsPage: two columns on desktop. Left is a section list (SideNav
-  variant). Right is the form, with FormSection blocks separated by 1px dividers
-  and 32px spacing.
-- AuthPage: centered Card, max width 400px, with logo, title, form, and a
-  secondary text link. No navigation shell.
-- ListPage: PageHeader, a filter bar (Input search, Select filters, segmented
-  Tabs for view), then a list or table, with an EmptyState when there are no results.
-- DetailPage: PageHeader with back link and actions, a Tabs row (underline or
-  segmented), then the content for the active tab.
-- EmptyState: icon 32px `text-secondary`, title, one sentence of description,
-  and one primary action.
+### 6.21 Accordion / Disclosure
+- Container uses a 1px `border` with dividers between items. Trigger is a full-width
+  row with a chevron that rotates 180 degrees over 200ms.
+- Uses `aria-expanded` and `aria-controls`.
 
-Form patterns
-- FormSection: title 16px 600, description 14px `text-secondary`, then fields.
+### 6.22 Progress and StatCard
+- Progress: 4px track in `bg-subtle`, fill in `accent`. Role `progressbar` with
+  `aria-valuenow`.
+- StatCard: value 24px 600, label 13px `text-secondary`, optional delta Badge.
+
+### 6.23 DatePicker and DateRangePicker
+- Calendar in a Popover. Selected day uses `text-primary` fill with white text,
+  today uses a 1px `border` ring. Range highlight uses `accent-subtle`.
+- Keyboard: arrows move by day, PageUp and PageDown move by month, Enter selects.
+- Build after Popover is stable.
+
+### 6.24 Slider
+- Track 4px in `bg-subtle`, filled portion in `accent`, thumb white with 1px `border`
+  and a small shadow (it is a floating control). Arrow keys adjust by step.
+
+### 6.25 FileUpload / Dropzone
+- Dashed 1px `border`, `radius-container`, hover `bg-subtle`. File list rows use
+  ListItem with a progress bar. Errors use ErrorText on the file row.
+
+### 6.26 Chart wrappers
+- Wrap an existing charting library. Set colors from tokens: neutral scale for
+  series, `accent` only for the primary series. Gridlines use `border`. Tooltips
+  use the Popover style.
+
+### 6.27 Kbd, Divider, Breadcrumb, Stack, Grid
+- Kbd: monospace, `bg-subtle`, 1px `border`, `radius-control`, 12px.
+- Divider: 1px `border`, horizontal or vertical.
+- Breadcrumb: 13px `text-secondary`, `/` separators, last item `text-primary`.
+- Stack and Grid: layout primitives using the spacing scale. Templates use these
+  instead of ad hoc margins.
+
+### 6.28 Toggle and ToggleGroup
+- Pressed-state buttons for toolbars. Pressed state uses `bg-subtle` with
+  `text-primary`, not blue.
+
+### 6.29 CommandPalette
+- Dialog with a search field and grouped results. Built on Dialog and Combobox.
+  Opened with Cmd+K or Ctrl+K. Kbd shows shortcuts beside results.
+
+## 7. Navigation
+Responsive shell:
+- Below 768px: TopBar at top, BottomNav at bottom (safe-area padded), SideNav
+  content inside a Drawer opened from the TopBar menu button.
+- 768 to 1199px: TopBar plus NavRail (72px wide, icon and 11px label, tooltip).
+- 1200px and up: TopBar plus SideNav (248px wide, sections).
+- Never show BottomNav and SideNav at the same time.
+- Switch with CSS media queries, not JS layout detection.
+
+**TopBar**: 56px tall, `bg-canvas`, 1px `border` bottom, no shadow even when
+scrolled. Left: back (ghost icon, `aria-label="Back"`) or logo. Title 16px 600.
+Right: up to 3 icon-only ghost buttons plus one optional primary Button.
+
+**BottomNav**: 3 to 5 items. Icon 24px at 1.5 stroke, label 12px 500 always
+visible. Active uses `text-primary` with an `accent-subtle` pill behind the
+icon. 64px plus safe-area inset. Badges use the Badge component.
+
+**SideNav and NavRail**: items 36px tall, 14px text. Active item:
+`accent-subtle` background, `radius-control`, `text-primary` text, 2px `accent`
+bar on the left. Section headers 12px uppercase `text-secondary`, max 3
+sections. One nesting level, 12px indent.
+
+**Drawer**: built on Sheet, opens from the left, 280px wide, focus trapped.
+
+Keyboard and ARIA: `<nav aria-label>`, current page has `aria-current="page"`.
+Navigation items are links, never `role="tablist"`.
+
+Anti-patterns: a desktop hamburger when SideNav fits, more than 5 BottomNav
+items, icon-only nav items without labels.
+
+## 8. Layout and templates
+
+**AppShell**: CSS grid with a navigation column (0, 72, or 248px) and a main
+column. TopBar spans full width. Gutters 16px below 768px, 24px from 768px, 32px
+from 1200px. Max width 1120px for pages, 720px for forms, set by the page
+template. Main region is the only scroll area.
+
+**PageHeader**: title 24px 600 (20px on mobile). Description 14px
+`text-secondary`, max 2 lines. Breadcrumb above the title. Actions right-aligned
+on desktop, stacked below on mobile. 24px bottom spacing.
+
+**Templates** (no new styles, data passed as props):
+- **DashboardPage**: PageHeader, row of 3 to 4 StatCards, 2-column Card grid
+  (1 column below 768px), compact cards for recent items.
+- **SettingsPage**: two columns on desktop, left SideNav-style section list,
+  right form with FormSection blocks separated by dividers.
+- **AuthPage**: centered Card, max 400px, logo, title, form, secondary text
+  link. No navigation shell.
+- **ListPage**: PageHeader, filter bar (Input search, Select filters, segmented
+  Tabs for list or grid), ListView or grid of compact cards, EmptyState when empty.
+- **DetailPage**: PageHeader with back link and actions, Tabs row, content for
+  the active tab, DetailList in Overview.
+- **EmptyState**: icon 32px `text-secondary`, title, one sentence, one primary action.
+
+**Form patterns**
+- FormSection: title 16px 600, description 14px `text-secondary`, fields.
 - FormRow: 2 columns on desktop, 1 on mobile, 16px gap.
 - FormActions: right-aligned on desktop. On mobile, sticky at the bottom with
-  safe-area padding, primary action full width.
-- Validation runs on blur, and again on submit. Errors use the shared ErrorText.
-- Submit button shows loading and disables the form while saving.
-- Anti-patterns: forms without a clear primary action, validation that fires on
-  every keystroke, more than two columns of fields.
+  safe-area padding and a full-width primary action.
+- Validation runs on blur and on submit, never on every keystroke. Errors use
+  ErrorText.
+- Submit shows loading and disables the form while saving.
+- Anti-patterns: forms without a clear primary action, more than two columns of
+  fields, validation on every keystroke.
 
-  ## Card: compact variant
-- Padding 12px, gap 8px between parts. Title 14px 600, description 13px `text-secondary`.
-- Height is determined by content, but use a 2-line description maximum.
-- Media is optional and capped at 40px square, using `radius-control`.
-- Use inside grids of 3 or 4 columns on desktop, 2 on tablet, 1 on mobile.
-- Same border, radius-container, and hover behavior as the default Card.
-  No shadow at rest.
-- Anti-patterns: compact cards with more than 3 metadata items, truncated titles
-  without a tooltip or full text elsewhere, mixing compact and default cards in the
-  same grid.
+## 9. Anti-patterns (global)
+- Purple or blue gradients, gradient text, gradient backgrounds on containers
+- Glassmorphism or blur unless explicitly requested
+- Emoji used as icons (use one stroke icon set at 1.5 or 2 stroke width)
+- Blue as a default button fill
+- Shadows on resting surfaces
+- Pill or `rounded-xl` applied to everything by default
+- Centered hero with three feature cards in library docs
+- Lorem ipsum or round fake stats. Use realistic content such as "INV-2048" and
+  "Checkout redesign".
+- Hardcoded hex, px, or ms values inside components
+- Equal padding on every container regardless of content
+- Hover shadows on cards
 
+## 10. Definition of done (every component)
+- Every state is shown on the docs page: default, hover, focus-visible, disabled,
+  loading and error where relevant.
+- Keyboard and ARIA behavior documented in a table.
+- Works in light and dark mode.
+- Respects all four radius presets (except Badge, which is always capsule).
+- Respects reduced motion.
+- Uses tokens only.
+- Has a "When not to use this" section.
+- Shows at least one realistic example, not lorem ipsum.
 
-  ## ListView
-A ListView renders a vertical stack of ListItem rows inside one container.
-
-ListView container
-- `radius-container`, 1px `border`, `bg-canvas`. Rows separated by 1px `border`
-  dividers, not gaps. No shadow.
-- Optional header row: column labels 12px `text-secondary`, uppercase, 500 weight.
-- Optional footer: pagination or "Load more" as a ghost Button.
-
-ListItem
-- Height 56px (default) or 44px (compact). Padding 0 16px.
-- Layout: leading (icon or avatar, 32px, `radius-control`), main (title 14px 500,
-  description 13px `text-secondary`, one line), trailing (meta text, Badge, or
-  actions), chevron for navigable rows.
-- Whole row is clickable when navigable. Hover background `bg-subtle`.
-  Focus uses the shared focus-ring inset within the row.
-- Selected row: `accent-subtle` background and a 2px `accent` bar on the left,
-  matching SideNav.
-- Trailing actions are icon-only ghost buttons, visible on hover and always
-  visible on touch devices.
-- Mobile: trailing meta moves under the description, row height grows to fit.
-
-ListItem as detail
-- DetailList variant: label-value pairs in a two-column grid (label 13px
-  `text-secondary`, value 14px `text-primary`), 12px row gap, used on detail pages.
-
-Keyboard and ARIA
-- Navigable rows render as links (<a>), not buttons. Action rows use buttons.
-- Lists use <ul> and <li>. Selectable lists use role="listbox" with
-  aria-selected, and roving tabindex.
-- Anti-patterns: rows with more than 3 trailing items, zebra striping, icons
-  without labels in trailing position, using a Table when a ListView fits (Table
-  is for comparing many columns).
+## 11. Build order
+1. Tokens, radius presets, motion, focus ring, primitives (Label, HelperText,
+   ErrorText, Spinner, FocusRing).
+2. Button, Input, Textarea, Checkbox, Radio, Switch.
+3. Select, Combobox, TagInput, FormField.
+4. Card (default and compact), Badge, Avatar, Alert, Skeleton.
+5. Tooltip, Popover, DropdownMenu, ContextMenu.
+6. Dialog, Sheet, Toast, Toaster.
+7. Tabs (underline and segmented), Pagination, Table, ListView, DetailList.
+8. Navigation: TopBar, BottomNav, SideNav, NavRail, Drawer.
+9. AppShell, PageHeader, templates, form patterns.
+10. Stepper, Accordion, Progress, StatCard, Breadcrumb, Kbd, Toggle.
+11. DatePicker, Slider, FileUpload, chart wrappers, CommandPalette.

@@ -1,0 +1,67 @@
+/* Shared primitives — Label, HelperText, ErrorText, Spinner, FocusRing */
+
+.ui-label {
+  display: inline-block;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  font-weight: var(--ui-font-weight-medium);
+  color: var(--ui-text-primary);
+}
+
+.ui-helper-text {
+  display: inline-block;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  color: var(--ui-text-secondary);
+}
+
+.ui-error-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  color: var(--ui-danger);
+}
+
+.ui-error-text__icon {
+  flex-shrink: 0;
+}
+
+.ui-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: ui-spinner-spin calc(var(--ui-duration-slow) * 4) linear infinite;
+}
+
+.ui-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-focus-ring-wrap {
+  display: inline-flex;
+  border-radius: var(--radius-control);
+}
+
+.ui-focus-ring-wrap:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+@keyframes ui-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner {
+    animation: none;
+  }
+}

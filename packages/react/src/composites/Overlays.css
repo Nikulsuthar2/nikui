@@ -1,0 +1,98 @@
+/* Tooltip, Popover, DropdownMenu, ContextMenu — tokens only */
+
+.ui-tooltip-trigger {
+  display: inline-flex;
+}
+
+.ui-tooltip {
+  position: fixed;
+  z-index: 300;
+  padding: var(--ui-space-4) var(--ui-space-8);
+  border-radius: var(--radius-control);
+  background-color: var(--ui-primary-bg);
+  color: var(--ui-primary-text);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  font-weight: var(--ui-font-weight-medium);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.ui-popover {
+  position: fixed;
+  z-index: 250;
+  min-width: 220px;
+  max-width: 340px;
+  padding: var(--ui-space-16);
+  background-color: var(--ui-bg-canvas);
+  color: var(--ui-text-primary);
+  border: var(--ui-elevation-2-border);
+  box-shadow: var(--ui-elevation-2-shadow);
+  border-radius: var(--radius-container);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+}
+
+.ui-menu {
+  position: fixed;
+  z-index: 260;
+  min-width: 190px;
+  padding: var(--ui-space-4);
+  background-color: var(--ui-bg-canvas);
+  border: var(--ui-elevation-2-border);
+  box-shadow: var(--ui-elevation-2-shadow);
+  border-radius: var(--radius-container);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ui-space-4) / 2);
+  font-family: var(--ui-font-sans);
+}
+
+.ui-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-12);
+  min-height: calc(var(--ui-space-32) + var(--ui-space-4)); /* 36px */
+  padding: var(--ui-space-8) var(--ui-space-12);
+  border: none;
+  border-radius: max(calc(var(--radius-container) - var(--ui-space-4)), 0px);
+  background: transparent;
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  font-weight: var(--ui-font-weight-regular);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.ui-menu__item:hover:not(:disabled),
+.ui-menu__item:focus-visible:not(:disabled) {
+  outline: none;
+  background-color: var(--ui-accent-subtle);
+}
+
+.ui-menu__item--danger {
+  color: var(--ui-danger);
+}
+
+.ui-menu__item--danger:hover:not(:disabled),
+.ui-menu__item--danger:focus-visible:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ui-danger) 12%, transparent);
+}
+
+.ui-menu__item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-menu__divider {
+  height: 1px;
+  background-color: var(--ui-border);
+  margin: var(--ui-space-4) 0;
+}

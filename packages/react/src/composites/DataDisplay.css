@@ -1,0 +1,102 @@
+/* Pagination and Table — strictly derived from semantic tokens */
+
+.ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ui-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  font-family: var(--ui-font-sans);
+}
+
+.ui-pagination__page--active {
+  background-color: var(--ui-accent-subtle) !important;
+  color: var(--ui-accent) !important;
+}
+
+/* ==========================================================================
+   Table
+   ========================================================================== */
+
+.ui-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-container);
+  background-color: var(--ui-bg-canvas);
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  text-align: left;
+}
+
+.ui-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--ui-bg-subtle);
+  color: var(--ui-text-secondary);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  font-weight: var(--ui-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--ui-space-12) var(--ui-space-16);
+  border-bottom: var(--ui-elevation-0-border);
+  white-space: nowrap;
+}
+
+.ui-table td {
+  height: calc(var(--ui-space-32) + var(--ui-space-12)); /* 44px */
+  padding: var(--ui-space-12) var(--ui-space-16);
+  border-bottom: var(--ui-elevation-0-border);
+  color: var(--ui-text-primary);
+  vertical-align: middle;
+}
+
+.ui-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ui-table tbody tr:hover td {
+  background-color: var(--ui-bg-subtle);
+}
+
+.ui-table tbody tr[data-selected='true'] td {
+  background-color: var(--ui-accent-subtle);
+}
+
+.ui-table__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.ui-table__sort-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+  border-radius: var(--radius-control);
+}

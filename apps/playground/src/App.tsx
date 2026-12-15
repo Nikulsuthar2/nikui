@@ -7,6 +7,7 @@ import {
   Button,
   Card,
   Checkbox,
+  CommandPalette,
   DashboardPage,
   DetailPage,
   Dialog,
@@ -37,6 +38,13 @@ import { ToastDocs } from './pages/ToastDocs';
 import { NavigationDocs } from './pages/NavigationDocs';
 import { TemplatesDocs } from './pages/TemplatesDocs';
 import { ListViewDocs } from './pages/ListViewDocs';
+import { FoundationsDocs } from './pages/FoundationsDocs';
+import { TextareaDocs } from './pages/TextareaDocs';
+import { ComboboxTagsDocs } from './pages/ComboboxTagsDocs';
+import { OverlaysDocs } from './pages/OverlaysDocs';
+import { ContentDataDocs } from './pages/ContentDataDocs';
+import { UtilitiesDocs } from './pages/UtilitiesDocs';
+import { AdvancedDocs } from './pages/AdvancedDocs';
 
 type AppRoute =
   | '/dashboard'
@@ -44,18 +52,25 @@ type AppRoute =
   | '/projects/checkout-redesign'
   | '/settings'
   | '/sign-in'
+  | '/docs/foundations'
   | '/docs/button'
   | '/docs/input'
+  | '/docs/textarea'
   | '/docs/selection'
   | '/docs/select'
+  | '/docs/combobox'
   | '/docs/badge'
   | '/docs/card'
   | '/docs/listview'
+  | '/docs/table'
   | '/docs/dialog'
+  | '/docs/overlays'
   | '/docs/tabs'
   | '/docs/toast'
   | '/docs/navigation'
-  | '/docs/templates';
+  | '/docs/templates'
+  | '/docs/utilities'
+  | '/docs/advanced';
 
 function GridIcon() {
   return (
@@ -116,10 +131,13 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Primitives',
     items: [
+      { label: 'Foundations', icon: <BoxIcon />, href: '/docs/foundations' },
       { label: 'Button', icon: <BoxIcon />, href: '/docs/button' },
       { label: 'Input', icon: <BoxIcon />, href: '/docs/input' },
+      { label: 'Textarea', icon: <BoxIcon />, href: '/docs/textarea' },
       { label: 'Checkbox / Radio / Switch', icon: <BoxIcon />, href: '/docs/selection' },
       { label: 'Select', icon: <BoxIcon />, href: '/docs/select' },
+      { label: 'Combobox & Tags', icon: <BoxIcon />, href: '/docs/combobox' },
       { label: 'Badge', icon: <BoxIcon />, href: '/docs/badge' },
     ],
   },
@@ -128,11 +146,15 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: 'Card', icon: <BoxIcon />, href: '/docs/card' },
       { label: 'ListView & DetailList', icon: <BoxIcon />, href: '/docs/listview' },
+      { label: 'Table, Alert & Avatar', icon: <BoxIcon />, href: '/docs/table' },
       { label: 'Dialog & Sheet', icon: <BoxIcon />, href: '/docs/dialog' },
+      { label: 'Tooltip & Menus', icon: <BoxIcon />, href: '/docs/overlays' },
       { label: 'Tabs', icon: <BoxIcon />, href: '/docs/tabs' },
       { label: 'Toast', icon: <BoxIcon />, href: '/docs/toast' },
       { label: 'Navigation', icon: <BoxIcon />, href: '/docs/navigation' },
       { label: 'Templates', icon: <BoxIcon />, href: '/docs/templates' },
+      { label: 'Stepper & Utilities', icon: <BoxIcon />, href: '/docs/utilities' },
+      { label: 'Date, Slider & Chart', icon: <BoxIcon />, href: '/docs/advanced' },
     ],
   },
 ];
@@ -161,6 +183,7 @@ export default function App() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('grid');
   const [inviteOpen, setInviteOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [email, setEmail] = useState('maya.chen@acme.io');
   const [emailError, setEmailError] = useState(false);
   const [orgName, setOrgName] = useState('Acme Workspace');
@@ -229,7 +252,17 @@ export default function App() {
             Sign in
           </Button>
         </AuthPage>
-        <Toaster />
+        <CommandPalette
+        open={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        commands={[
+          { id: 'dash', label: 'Go to Dashboard', shortcut: 'G D', onSelect: () => setRoute('/dashboard') },
+          { id: 'proj', label: 'Go to Projects', shortcut: 'G P', onSelect: () => setRoute('/projects') },
+          { id: 'set', label: 'Go to Settings', shortcut: 'G S', onSelect: () => setRoute('/settings') },
+          { id: 'theme', label: 'Toggle Light / Dark mode', shortcut: 'T', onSelect: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
+        ]}
+      />
+      <Toaster />
       </>
     );
   }
@@ -518,18 +551,25 @@ export default function App() {
           </form>
         )}
 
+        {route === '/docs/foundations' && <FoundationsDocs />}
         {route === '/docs/button' && <ButtonDocs />}
         {route === '/docs/input' && <InputDocs />}
+        {route === '/docs/textarea' && <TextareaDocs />}
         {route === '/docs/selection' && <SelectionDocs />}
         {route === '/docs/select' && <SelectDocs />}
+        {route === '/docs/combobox' && <ComboboxTagsDocs />}
         {route === '/docs/badge' && <BadgeDocs />}
         {route === '/docs/card' && <CardDocs />}
         {route === '/docs/listview' && <ListViewDocs />}
+        {route === '/docs/table' && <ContentDataDocs />}
         {route === '/docs/dialog' && <DialogDocs />}
+        {route === '/docs/overlays' && <OverlaysDocs />}
         {route === '/docs/tabs' && <TabsDocs />}
         {route === '/docs/toast' && <ToastDocs />}
         {route === '/docs/navigation' && <NavigationDocs />}
         {route === '/docs/templates' && <TemplatesDocs />}
+        {route === '/docs/utilities' && <UtilitiesDocs />}
+        {route === '/docs/advanced' && <AdvancedDocs onOpenPalette={() => setPaletteOpen(true)} />}
       </AppShell>
 
       <Dialog
@@ -565,6 +605,16 @@ export default function App() {
           ]}
         />
       </Dialog>
+      <CommandPalette
+        open={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        commands={[
+          { id: 'dash', label: 'Go to Dashboard', shortcut: 'G D', onSelect: () => setRoute('/dashboard') },
+          { id: 'proj', label: 'Go to Projects', shortcut: 'G P', onSelect: () => setRoute('/projects') },
+          { id: 'set', label: 'Go to Settings', shortcut: 'G S', onSelect: () => setRoute('/settings') },
+          { id: 'theme', label: 'Toggle Light / Dark mode', shortcut: 'T', onSelect: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
+        ]}
+      />
       <Toaster />
     </>
   );
