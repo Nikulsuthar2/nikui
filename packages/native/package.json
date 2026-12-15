@@ -1,0 +1,28 @@
+{
+  "name": "@vibe-ui/native",
+  "version": "1.0.0",
+  "description": "Premium TypeScript React Native UI library matching VibeUI Web APIs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vibe-ui/theme": "*",
+    "rimraf": "6.1.5",
+    "vite": "8.4.4"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.48",
+    "react": "^18.2.0",
+    "react-native": "^0.89.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  }
+}

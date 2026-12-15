@@ -1,0 +1,121 @@
+:root {
+  /* Semantic palette (light) */
+  --ui-bg-canvas: #FFFFFF;
+  --ui-bg-subtle: #F5F5F7;
+  --ui-bg-hover: #E8E8ED;
+  --ui-border: #D2D2D7;
+  --ui-text-primary: #1D1D1F;
+  --ui-text-secondary: #6E6E73;
+
+  --ui-accent: #0A84FF;
+  --ui-accent-subtle: #E5F1FF;
+  --ui-focus-ring: rgba(10, 132, 255, 0.45);
+
+  --ui-danger: #FF3B30;
+  --ui-danger-foreground: #FFFFFF;
+  --ui-success: #34C759;
+
+  --ui-primary-bg: #1D1D1F;
+  --ui-primary-text: #FFFFFF;
+
+  /* Typography */
+  --ui-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ui-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ui-font-size-12: 12px;
+  --ui-font-size-14: 14px;
+  --ui-font-size-16: 16px;
+  --ui-font-size-20: 20px;
+  --ui-font-size-24: 24px;
+  --ui-font-size-32: 32px;
+
+  --ui-line-height-12: 16px;
+  --ui-line-height-14: 20px;
+  --ui-line-height-16: 24px;
+  --ui-line-height-20: 28px;
+  --ui-line-height-24: 32px;
+  --ui-line-height-32: 40px;
+
+  --ui-font-weight-regular: 400;
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-semibold: 600;
+
+  /* Spacing (4px base) */
+  --ui-space-4: 4px;
+  --ui-space-8: 8px;
+  --ui-space-12: 12px;
+  --ui-space-16: 16px;
+  --ui-space-24: 24px;
+  --ui-space-32: 32px;
+  --ui-space-48: 48px;
+
+  /* Radius (rounded preset by default) */
+  --radius-control: 10px;
+  --radius-container: 14px;
+  --ui-radius-button: var(--radius-control);
+  --ui-radius-container: var(--radius-container);
+  --ui-radius-input: var(--radius-control);
+
+  /* Elevation (light) */
+  --ui-elevation-0-border: 1px solid var(--ui-border);
+  --ui-elevation-0-shadow: none;
+  --ui-elevation-1-border: 1px solid var(--ui-border);
+  --ui-elevation-1-shadow: none;
+  --ui-elevation-2-border: 1px solid var(--ui-border);
+  --ui-elevation-2-shadow: 0 4px 12px rgba(29, 29, 31, 0.08), 0 1px 2px rgba(29, 29, 31, 0.04);
+
+  /* Motion */
+  --ui-duration-fast: 120ms;
+  --ui-duration-normal: 160ms;
+  --ui-duration-slow: 200ms;
+  --ui-ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  --ui-bg-canvas: #000000;
+  --ui-bg-subtle: #1C1C1E;
+  --ui-bg-hover: #2C2C2E;
+  --ui-border: #38383A;
+  --ui-text-primary: #F5F5F7;
+  --ui-text-secondary: #98989D;
+
+  --ui-accent: #0A84FF;
+  --ui-accent-subtle: rgba(10, 132, 255, 0.18);
+  --ui-focus-ring: rgba(10, 132, 255, 0.45);
+
+  --ui-danger: #FF3B30;
+  --ui-danger-foreground: #FFFFFF;
+  --ui-success: #34C759;
+
+  --ui-primary-bg: #F5F5F7;
+  --ui-primary-text: #000000;
+
+  --ui-elevation-0-border: 1px solid var(--ui-border);
+  --ui-elevation-0-shadow: none;
+  --ui-elevation-1-border: 1px solid var(--ui-border);
+  --ui-elevation-1-shadow: none;
+  --ui-elevation-2-border: 1px solid var(--ui-border);
+  --ui-elevation-2-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Shape presets */
+:root,
+[data-shape='rounded'] {
+  --radius-control: 10px;
+  --radius-container: 14px;
+}
+
+[data-shape='capsule'] {
+  --radius-control: 999px;
+  --radius-container: 24px;
+}
+
+[data-shape='square'] {
+  --radius-control: 6px;
+  --radius-container: 8px;
+}
+
+[data-shape='sharp'] {
+  --radius-control: 0px;
+  --radius-container: 0px;
+}

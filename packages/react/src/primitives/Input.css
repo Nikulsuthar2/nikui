@@ -1,0 +1,180 @@
+/* Input component styles — strictly derived from @vibe-ui/theme semantic tokens */
+
+.ui-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+  width: 100%;
+}
+
+.ui-input-label {
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  font-weight: var(--ui-font-weight-medium);
+  color: var(--ui-text-primary);
+  cursor: pointer;
+}
+
+.ui-input-field[data-disabled='true'] .ui-input-label,
+.ui-input-field[data-disabled='true'] .ui-input-control-wrap {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-input-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--ui-bg-canvas);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--input-radius, var(--radius-control));
+  box-shadow: var(--ui-elevation-0-shadow);
+  transition:
+    border-color var(--ui-duration-fast) var(--ui-ease-out),
+    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+/* Instance-level radius overrides */
+.ui-input-field[data-radius='capsule'] .ui-input-control-wrap {
+  --input-radius: 999px;
+}
+
+.ui-input-field[data-radius='rounded'] .ui-input-control-wrap {
+  --input-radius: 10px;
+}
+
+.ui-input-field[data-radius='square'] .ui-input-control-wrap {
+  --input-radius: 6px;
+}
+
+.ui-input-field[data-radius='sharp'] .ui-input-control-wrap {
+  --input-radius: 0px;
+}
+
+/* Hover: darkens border to text-secondary (not when disabled, readonly, or error) */
+.ui-input-field:not([data-disabled='true']):not([data-readonly='true']):not([data-error='true'])
+  .ui-input-control-wrap:hover,
+.ui-input-field[data-state='hover']:not([data-disabled='true']):not([data-readonly='true']):not([data-error='true'])
+  .ui-input-control-wrap {
+  border-color: var(--ui-text-secondary);
+}
+
+/* Focus: shared 3px outer focus-ring, no solid outline */
+.ui-input-field:not([data-disabled='true']) .ui-input-control-wrap:focus-within,
+.ui-input-field[data-state='focus-visible']:not([data-disabled='true']) .ui-input-control-wrap {
+  outline: none;
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+/* Error: danger border only, no red fill */
+.ui-input-field[data-error='true'] .ui-input-control-wrap {
+  border-color: var(--ui-danger);
+}
+
+.ui-input-field[data-error='true'] .ui-input-control-wrap:focus-within,
+.ui-input-field[data-error='true'][data-state='focus-visible'] .ui-input-control-wrap {
+  border-color: var(--ui-danger);
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-weight: var(--ui-font-weight-regular);
+  outline: none;
+}
+
+.ui-input::placeholder {
+  color: var(--ui-text-secondary);
+}
+
+.ui-input:disabled {
+  cursor: not-allowed;
+}
+
+/* Sizes: differ only in height, padding, and font size (14px minimum), matching Button outer heights */
+.ui-input-field--sm .ui-input-control-wrap {
+  min-height: calc(var(--ui-space-32) + var(--ui-space-4));
+}
+
+.ui-input-field--sm .ui-input {
+  padding: var(--ui-space-4) var(--ui-space-12);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+}
+
+.ui-input-field--md .ui-input-control-wrap {
+  min-height: calc(var(--ui-space-32) + var(--ui-space-4));
+}
+
+.ui-input-field--md .ui-input {
+  padding: var(--ui-space-8) var(--ui-space-12);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+}
+
+.ui-input-field--lg .ui-input-control-wrap {
+  min-height: calc(var(--ui-space-32) + var(--ui-space-12));
+}
+
+.ui-input-field--lg .ui-input {
+  padding: var(--ui-space-12) var(--ui-space-16);
+  font-size: var(--ui-font-size-16);
+  line-height: var(--ui-line-height-16);
+}
+
+.ui-input-field--clearable .ui-input {
+  padding-right: calc(var(--ui-space-32) + var(--ui-space-4));
+}
+
+/* Clear button inside the right edge */
+.ui-input-clear {
+  position: absolute;
+  right: var(--ui-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ui-space-24) + var(--ui-space-4));
+  height: calc(var(--ui-space-24) + var(--ui-space-4));
+  padding: 0;
+  border: none;
+  border-radius: var(--input-radius, var(--radius-control));
+  background: transparent;
+  color: var(--ui-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    color var(--ui-duration-fast) var(--ui-ease-out),
+    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-input-clear:hover {
+  background-color: var(--ui-bg-hover);
+  color: var(--ui-text-primary);
+}
+
+.ui-input-clear:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-input-helper {
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  color: var(--ui-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-input-control-wrap,
+  .ui-input-clear {
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+/* Badge component styles — strictly derived from semantic tokens */
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  height: calc(var(--ui-space-16) + var(--ui-space-4)); /* 20px */
+  padding: 0 var(--ui-space-8);
+  border-radius: 999px;
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  font-weight: var(--ui-font-weight-medium);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ui-badge--dot-only {
+  width: calc(var(--ui-space-16) + var(--ui-space-4));
+  padding: 0;
+  justify-content: center;
+}
+
+.ui-badge__dot {
+  width: calc(var(--ui-space-4) + var(--ui-space-4) / 2); /* 6px */
+  height: calc(var(--ui-space-4) + var(--ui-space-4) / 2);
+  border-radius: 999px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.ui-badge--neutral {
+  background-color: var(--ui-bg-subtle);
+  color: var(--ui-text-primary);
+  border: var(--ui-elevation-0-border);
+}
+
+.ui-badge--accent {
+  background-color: var(--ui-accent-subtle);
+  color: var(--ui-accent);
+}
+
+.ui-badge--success {
+  background-color: color-mix(in srgb, var(--ui-success) 14%, transparent);
+  color: var(--ui-success);
+}
+
+.ui-badge--danger {
+  background-color: color-mix(in srgb, var(--ui-danger) 14%, transparent);
+  color: var(--ui-danger);
+}

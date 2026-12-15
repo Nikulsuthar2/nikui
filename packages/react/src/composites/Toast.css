@@ -1,0 +1,120 @@
+/* Toast and Toaster styles — strictly derived from semantic tokens */
+
+.ui-toaster {
+  position: fixed;
+  right: var(--ui-space-24);
+  bottom: var(--ui-space-24);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-8);
+  width: 360px;
+  max-width: calc(100vw - var(--ui-space-32));
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .ui-toaster {
+    right: auto;
+    bottom: auto;
+    top: var(--ui-space-16);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.ui-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-12);
+  padding: var(--ui-space-12) var(--ui-space-16);
+  background-color: var(--ui-bg-canvas);
+  color: var(--ui-text-primary);
+  border: var(--ui-elevation-2-border);
+  box-shadow: var(--ui-elevation-2-shadow);
+  border-radius: var(--radius-container);
+  font-family: var(--ui-font-sans);
+  animation: ui-toast-enter var(--ui-duration-slow) var(--ui-ease-out);
+}
+
+.ui-toast[data-leaving='true'] {
+  animation: ui-toast-exit 150ms var(--ui-ease-out) forwards;
+}
+
+.ui-toast__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: calc(var(--ui-space-4) / 2);
+}
+
+.ui-toast--success .ui-toast__icon {
+  color: var(--ui-success);
+}
+
+.ui-toast--error .ui-toast__icon {
+  color: var(--ui-danger);
+}
+
+.ui-toast--info .ui-toast__icon {
+  color: var(--ui-accent);
+}
+
+.ui-toast__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+}
+
+.ui-toast__title {
+  margin: 0;
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-text-primary);
+}
+
+.ui-toast__description {
+  margin: 0;
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  color: var(--ui-text-secondary);
+}
+
+.ui-toast__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  flex-shrink: 0;
+}
+
+@keyframes ui-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ui-space-8));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-toast-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast,
+  .ui-toast[data-leaving='true'] {
+    animation: none;
+  }
+}

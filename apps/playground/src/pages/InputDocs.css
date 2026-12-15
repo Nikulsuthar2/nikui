@@ -1,0 +1,54 @@
+.docs-input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ui-space-16);
+}
+
+.docs-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ui-space-16);
+  align-items: start;
+}
+
+.docs-input-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-8);
+  padding: var(--ui-space-12);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-container);
+  background-color: var(--ui-bg-canvas);
+}
+
+.docs-compare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ui-space-12);
+}
+
+.docs-compare-field {
+  flex: 1 1 240px;
+}
+
+.docs-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-16);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--ui-space-16) var(--ui-space-24) 0;
+}
+
+.docs-nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-4);
+  background-color: var(--ui-bg-subtle);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-container);
+}
