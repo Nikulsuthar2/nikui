@@ -1,0 +1,171 @@
+/* Input extensions — reuses Input.css tokens & classes */
+
+.ui-input-leading-icon {
+  position: absolute;
+  left: var(--ui-space-12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-text-secondary);
+  pointer-events: none;
+}
+
+.ui-input-field--has-leading .ui-input {
+  padding-left: calc(var(--ui-space-32) + var(--ui-space-4));
+}
+
+.ui-input-trailing-btn {
+  position: absolute;
+  right: var(--ui-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ui-space-24) + var(--ui-space-4));
+  height: calc(var(--ui-space-24) + var(--ui-space-4));
+  padding: 0;
+  border: none;
+  border-radius: var(--input-radius, var(--radius-control));
+  background: transparent;
+  color: var(--ui-text-secondary);
+  cursor: pointer;
+}
+
+.ui-input-trailing-btn:hover:not(:disabled) {
+  background-color: var(--ui-bg-hover);
+  color: var(--ui-text-primary);
+}
+
+.ui-input-trailing-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-input-field--has-trailing .ui-input {
+  padding-right: calc(var(--ui-space-32) + var(--ui-space-4));
+}
+
+/* NumberInput stacked steppers */
+.ui-number-steppers {
+  position: absolute;
+  right: calc(var(--ui-space-4) / 2);
+  top: calc(var(--ui-space-4) / 2);
+  bottom: calc(var(--ui-space-4) / 2);
+  display: flex;
+  flex-direction: column;
+  width: var(--ui-space-24);
+  border-left: var(--ui-elevation-0-border);
+}
+
+.ui-number-step-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ui-text-secondary);
+  cursor: pointer;
+}
+
+.ui-number-step-btn:hover:not(:disabled) {
+  background-color: var(--ui-bg-hover);
+  color: var(--ui-text-primary);
+}
+
+.ui-number-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-number-step-btn + .ui-number-step-btn {
+  border-top: var(--ui-elevation-0-border);
+}
+
+.ui-number-inline-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+}
+
+.ui-range-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-8);
+}
+
+.ui-range-dash {
+  padding-top: var(--ui-space-8);
+  color: var(--ui-text-secondary);
+}
+
+/* OTPInput */
+.ui-otp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-8);
+}
+
+.ui-otp-box {
+  width: calc(var(--ui-space-32) + var(--ui-space-12)); /* 44px */
+  height: calc(var(--ui-space-32) + var(--ui-space-12));
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--input-radius, var(--radius-control));
+  background-color: var(--ui-bg-canvas);
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-font-size-18);
+  font-weight: var(--ui-font-weight-semibold);
+  text-align: center;
+  outline: none;
+}
+
+.ui-otp-box:focus-visible {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-otp-box[aria-invalid='true'] {
+  border-color: var(--ui-danger);
+}
+
+.ui-otp-box:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* PhoneInput */
+.ui-phone-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--input-radius, var(--radius-control));
+  background-color: var(--ui-bg-canvas);
+}
+
+.ui-phone-row:focus-within {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-input-field[data-error='true'] .ui-phone-row {
+  border-color: var(--ui-danger);
+}
+
+.ui-phone-code {
+  width: calc(var(--ui-space-48) * 2); /* 96px */
+  flex-shrink: 0;
+  border-right: var(--ui-elevation-0-border);
+}
+
+.ui-phone-code .ui-input-control-wrap,
+.ui-phone-number .ui-input-control-wrap {
+  border: none;
+  box-shadow: none !important;
+}
+
+.ui-phone-number {
+  flex: 1;
+  min-width: 0;
+}

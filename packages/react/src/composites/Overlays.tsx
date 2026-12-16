@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { FocusScope, Portal } from '../primitives/Infrastructure';
 import './Overlays.css';
 
 /* ==========================================================================
@@ -60,9 +60,8 @@ export function Tooltip({ content, children }: TooltipProps) {
       onBlur={hide}
     >
       {childWithAria}
-      {visible &&
-        typeof document !== 'undefined' &&
-        createPortal(
+      {visible && (
+        <Portal>
           <span
             id={tooltipId}
             role="tooltip"
@@ -70,9 +69,9 @@ export function Tooltip({ content, children }: TooltipProps) {
             style={{ top: `${pos.top}px`, left: `${pos.left}px` }}
           >
             {content}
-          </span>,
-          document.body
-        )}
+          </span>
+        </Portal>
+      )}
     </span>
   );
 }
@@ -146,18 +145,19 @@ export function Popover({ trigger, children, open, onOpenChange }: PopoverProps)
   return (
     <span ref={triggerWrapRef} style={{ display: 'inline-flex' }}>
       {clonedTrigger}
-      {isOpen &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            ref={panelRef}
-            className="ui-popover"
-            style={{ top: `${pos.top}px`, left: `${pos.left}px` }}
-          >
-            {children}
-          </div>,
-          document.body
-        )}
+      {isOpen && (
+        <Portal>
+          <FocusScope active={isOpen} trap={false} restoreFocus autoFocus={false}>
+            <div
+              ref={panelRef}
+              className="ui-popover"
+              style={{ top: `${pos.top}px`, left: `${pos.left}px` }}
+            >
+              {children}
+            </div>
+          </FocusScope>
+        </Portal>
+      )}
     </span>
   );
 }
@@ -232,36 +232,39 @@ function MenuSurface({ items, pos, onClose }: MenuSurfaceProps) {
     }
   };
 
-  return createPortal(
-    <div
-      ref={menuRef}
-      role="menu"
-      className="ui-menu"
-      style={{ top: `${pos.top}px`, left: `${pos.left}px` }}
-    >
-      {items.map((item, idx) => (
-        <React.Fragment key={item.label}>
-          {item.dividerBefore && <div className="ui-menu__divider" role="separator" />}
-          <button
-            ref={(el) => {
-              itemRefs.current[idx] = el;
-            }}
-            type="button"
-            role="menuitem"
-            disabled={item.disabled}
-            className={`ui-menu__item ${item.danger ? 'ui-menu__item--danger' : ''}`.trim()}
-            onKeyDown={(e) => handleItemKeyDown(e, idx)}
-            onClick={() => {
-              item.onSelect();
-              onClose(true);
-            }}
-          >
-            <span>{item.label}</span>
-          </button>
-        </React.Fragment>
-      ))}
-    </div>,
-    document.body
+  return (
+    <Portal>
+      <FocusScope active trap restoreFocus={false} autoFocus={false}>
+        <div
+          ref={menuRef}
+          role="menu"
+          className="ui-menu"
+          style={{ top: `${pos.top}px`, left: `${pos.left}px` }}
+        >
+          {items.map((item, idx) => (
+            <React.Fragment key={item.label}>
+              {item.dividerBefore && <div className="ui-menu__divider" role="separator" />}
+              <button
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                type="button"
+                role="menuitem"
+                disabled={item.disabled}
+                className={`ui-menu__item ${item.danger ? 'ui-menu__item--danger' : ''}`.trim()}
+                onKeyDown={(e) => handleItemKeyDown(e, idx)}
+                onClick={() => {
+                  item.onSelect();
+                  onClose(true);
+                }}
+              >
+                <span>{item.label}</span>
+              </button>
+            </React.Fragment>
+          ))}
+        </div>
+      </FocusScope>
+    </Portal>
   );
 }
 

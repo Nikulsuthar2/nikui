@@ -1,6 +1,8 @@
 export * from './primitives/Primitives';
+export * from './primitives/Infrastructure';
 export * from './primitives/Button';
 export * from './primitives/Input';
+export * from './primitives/InputExtensions';
 export * from './primitives/Textarea';
 export * from './primitives/Checkbox';
 export * from './primitives/Radio';
@@ -12,6 +14,7 @@ export * from './primitives/FormField';
 export * from './primitives/Badge';
 export * from './primitives/ContentPrimitives';
 export * from './primitives/Utilities';
+export * from './primitives/SelectionCards';
 
 export * from './composites/Card';
 export * from './composites/Dialog';
@@ -22,6 +25,10 @@ export * from './composites/ListView';
 export * from './composites/Overlays';
 export * from './composites/DataDisplay';
 export * from './composites/AdvancedControls';
+export * from './composites/MediaContent';
+export * from './composites/Calendar';
+export * from './composites/ColorPicker';
+export * from './composites/Phase12';
 
 export * from './templates/AppShell';
 export * from './templates/PageHeader';

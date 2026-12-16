@@ -1,0 +1,176 @@
+/* RadioCard, CheckboxCard, Rating, Link, StatusIndicator — tokens only */
+
+.ui-choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-8);
+  padding: var(--ui-space-16);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-container);
+  background-color: var(--ui-bg-canvas);
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  cursor: pointer;
+  transition:
+    border-color var(--ui-duration-fast) var(--ui-ease-out),
+    background-color var(--ui-duration-fast) var(--ui-ease-out),
+    box-shadow var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.ui-choice-card:hover:not([data-disabled='true']) {
+  border-color: var(--ui-text-secondary);
+}
+
+.ui-choice-card:has(.ui-choice-input:focus-visible) {
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-choice-card[data-selected='true'] {
+  border-color: var(--ui-accent);
+  background-color: var(--ui-accent-subtle);
+}
+
+.ui-choice-card[data-selected='true'] .ui-radio-circle {
+  background-color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.ui-choice-card[data-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-choice-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ui-space-12);
+}
+
+.ui-choice-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-8);
+}
+
+.ui-choice-card__title {
+  font-size: var(--ui-font-size-16);
+  line-height: var(--ui-line-height-16);
+  font-weight: var(--ui-font-weight-semibold);
+}
+
+.ui-choice-card__description {
+  margin: 0;
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  color: var(--ui-text-secondary);
+}
+
+.ui-choice-card__price {
+  font-size: var(--ui-font-size-14);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-text-primary);
+}
+
+/* Rating */
+.ui-rating {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+}
+
+.ui-rating__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+}
+
+.ui-rating__star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--ui-space-4) / 2);
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ui-rating__star-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+/* Link */
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+  color: var(--ui-accent);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  font-family: var(--ui-font-sans);
+}
+
+.ui-link:hover {
+  text-decoration: underline;
+}
+
+.ui-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+/* StatusIndicator */
+.ui-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-8);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-13);
+  line-height: var(--ui-line-height-13);
+  color: var(--ui-text-primary);
+}
+
+.ui-status-indicator__dot {
+  width: var(--ui-space-8);
+  height: var(--ui-space-8);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.ui-status-indicator--online .ui-status-indicator__dot {
+  background-color: var(--ui-success);
+}
+
+.ui-status-indicator--offline .ui-status-indicator__dot {
+  background-color: var(--ui-text-secondary);
+}
+
+.ui-status-indicator--error .ui-status-indicator__dot {
+  background-color: var(--ui-danger);
+}
+
+.ui-status-indicator--syncing .ui-status-indicator__dot {
+  background-color: var(--ui-accent);
+  animation: ui-status-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ui-status-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-choice-card,
+  .ui-status-indicator--syncing .ui-status-indicator__dot {
+    transition: none;
+    animation: none;
+  }
+}

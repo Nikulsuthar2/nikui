@@ -41,6 +41,9 @@ export interface SemanticColorTokens {
   success: string;
   'primary-bg': string;
   'primary-text': string;
+  'scrollbar-thumb': string;
+  'scrollbar-thumb-hover': string;
+  'scrollbar-track': string;
 }
 
 export const lightColors: SemanticColorTokens = {
@@ -58,6 +61,9 @@ export const lightColors: SemanticColorTokens = {
   success: status.success,
   'primary-bg': neutral['text-primary'],
   'primary-text': '#FFFFFF',
+  'scrollbar-thumb': 'rgba(0, 0, 0, 0.18)',
+  'scrollbar-thumb-hover': 'rgba(0, 0, 0, 0.32)',
+  'scrollbar-track': 'transparent',
 } as const;
 
 export const darkColors: SemanticColorTokens = {
@@ -75,6 +81,9 @@ export const darkColors: SemanticColorTokens = {
   success: status.success,
   'primary-bg': '#F5F5F7',
   'primary-text': '#000000',
+  'scrollbar-thumb': 'rgba(255, 255, 255, 0.22)',
+  'scrollbar-thumb-hover': 'rgba(255, 255, 255, 0.36)',
+  'scrollbar-track': 'transparent',
 } as const;
 
 export const colors = {

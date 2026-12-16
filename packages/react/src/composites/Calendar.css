@@ -1,0 +1,87 @@
+/* Standalone Calendar component — strictly derived from semantic tokens */
+
+.ui-cal {
+  width: 100%;
+  max-width: 280px;
+  padding: var(--ui-space-12);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-container);
+  background-color: var(--ui-bg-canvas);
+  font-family: var(--ui-font-sans);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-8);
+}
+
+.ui-cal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-8);
+}
+
+.ui-cal__heading {
+  margin: 0;
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-text-primary);
+}
+
+.ui-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: calc(var(--ui-space-4) / 2);
+}
+
+.ui-cal__weekday {
+  text-align: center;
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  color: var(--ui-text-secondary);
+  padding: var(--ui-space-4) 0;
+}
+
+.ui-cal__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ui-space-32) + var(--ui-space-4)); /* 36px */
+  height: calc(var(--ui-space-32) + var(--ui-space-4));
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-13);
+  cursor: pointer;
+}
+
+.ui-cal__day:hover:not(:disabled) {
+  background-color: var(--ui-bg-subtle);
+}
+
+.ui-cal__day[data-today='true'] {
+  border-color: var(--ui-border);
+}
+
+.ui-cal__day[data-in-range='true'] {
+  background-color: var(--ui-accent-subtle);
+}
+
+.ui-cal__day[data-selected='true'] {
+  background-color: var(--ui-primary-bg);
+  color: var(--ui-primary-text);
+  border-color: var(--ui-primary-bg);
+}
+
+.ui-cal__day:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-cal__day:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

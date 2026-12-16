@@ -1,0 +1,111 @@
+/* Phase 12: HoverCard, Menubar, BottomActionSheet, Banner, UploadProgressRow, CommandSearchResults */
+
+.ui-hovercard {
+  position: fixed;
+  z-index: 260;
+  width: 280px;
+  padding: var(--ui-space-16);
+  background-color: var(--ui-bg-canvas);
+  border: var(--ui-elevation-2-border);
+  box-shadow: var(--ui-elevation-2-shadow);
+  border-radius: var(--radius-container);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  line-height: var(--ui-line-height-14);
+  color: var(--ui-text-primary);
+}
+
+/* Menubar (shown at 1200px+ only) */
+.ui-menubar {
+  display: none;
+  align-items: center;
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-4) var(--ui-space-8);
+  border-bottom: var(--ui-elevation-0-border);
+  background-color: var(--ui-bg-canvas);
+  font-family: var(--ui-font-sans);
+}
+
+@media (min-width: 1200px) {
+  .ui-menubar {
+    display: flex;
+  }
+}
+
+.ui-menubar__trigger {
+  padding: var(--ui-space-4) var(--ui-space-12);
+  min-height: var(--ui-space-32);
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  font-weight: var(--ui-font-weight-medium);
+  cursor: pointer;
+}
+
+.ui-menubar__trigger:hover,
+.ui-menubar__trigger[aria-expanded='true'] {
+  background-color: var(--ui-bg-subtle);
+}
+
+.ui-menubar__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+/* Banner with dismiss */
+.ui-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-12);
+  width: 100%;
+  min-height: calc(var(--ui-space-32) + var(--ui-space-12)); /* 44px */
+  padding: var(--ui-space-8) var(--ui-space-16);
+  background-color: var(--ui-bg-subtle);
+  border-top: var(--ui-elevation-0-border);
+  border-bottom: var(--ui-elevation-0-border);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-14);
+  color: var(--ui-text-primary);
+}
+
+.ui-banner--danger {
+  background-color: color-mix(in srgb, var(--ui-danger) 10%, var(--ui-bg-canvas));
+}
+
+.ui-banner--success {
+  background-color: color-mix(in srgb, var(--ui-success) 10%, var(--ui-bg-canvas));
+}
+
+.ui-banner__left {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-12);
+  min-width: 0;
+}
+
+/* BottomActionSheet */
+.ui-action-sheet-danger {
+  color: var(--ui-danger);
+}
+
+/* CommandSearchResults */
+.ui-cmd-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-12);
+}
+
+.ui-cmd-group__header {
+  margin: 0 0 var(--ui-space-4);
+  padding: 0 var(--ui-space-4);
+  font-size: var(--ui-font-size-12);
+  line-height: var(--ui-line-height-12);
+  font-weight: var(--ui-font-weight-medium);
+  color: var(--ui-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

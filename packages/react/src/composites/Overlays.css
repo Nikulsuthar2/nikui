@@ -34,6 +34,7 @@
   font-family: var(--ui-font-sans);
   font-size: var(--ui-font-size-14);
   line-height: var(--ui-line-height-14);
+  overscroll-behavior: contain;
 }
 
 .ui-menu {
@@ -49,6 +50,7 @@
   flex-direction: column;
   gap: calc(var(--ui-space-4) / 2);
   font-family: var(--ui-font-sans);
+  overscroll-behavior: contain;
 }
 
 .ui-menu__item {

@@ -116,6 +116,7 @@
   padding: 0;
   max-height: calc(var(--ui-space-48) * 5 + var(--ui-space-32) + var(--ui-space-8)); /* 280px */
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .ui-select-option {

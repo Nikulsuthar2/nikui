@@ -11,21 +11,82 @@ import './AppShell.css';
 
 /* 1. EmptyState */
 export interface EmptyStateProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
+  variant?: 'default' | 'no-results' | 'error';
+  query?: string;
+  icon?: React.ReactNode;
+  title?: string;
+  description?: string;
   action?: { label: string; onClick: () => void };
 }
 
-export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+function DefaultSearchIcon() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m16.5 16.5 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DefaultAlertIcon() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 8v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="12" cy="16.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function EmptyState({
+  variant = 'default',
+  query,
+  icon,
+  title,
+  description,
+  action,
+}: EmptyStateProps) {
+  const resolvedIcon =
+    icon ??
+    (variant === 'no-results' ? (
+      <DefaultSearchIcon />
+    ) : variant === 'error' ? (
+      <DefaultAlertIcon />
+    ) : null);
+
+  const resolvedTitle =
+    title ??
+    (variant === 'no-results'
+      ? `No matches for '${query ?? ''}'`
+      : variant === 'error'
+      ? 'Something went wrong'
+      : 'Nothing here yet');
+
+  const resolvedDesc =
+    description ??
+    (variant === 'no-results'
+      ? 'Try broadening your search or clearing active filters.'
+      : variant === 'error'
+      ? 'We could not load this data. Please try again.'
+      : '');
+
+  const actionVariant = variant === 'no-results' ? 'ghost' : 'primary';
+  const resolvedAction =
+    action ??
+    (variant === 'error'
+      ? { label: 'Try again', onClick: () => {} }
+      : variant === 'no-results'
+      ? { label: 'Clear filters', onClick: () => {} }
+      : undefined);
+
   return (
     <div className="ui-empty-state">
-      <div className="ui-empty-state__icon">{icon}</div>
-      <h3 className="ui-empty-state__title">{title}</h3>
-      <p className="ui-empty-state__description">{description}</p>
-      {action && (
-        <Button variant="primary" onClick={action.onClick}>
-          {action.label}
+      {resolvedIcon && <div className="ui-empty-state__icon">{resolvedIcon}</div>}
+      <h3 className="ui-empty-state__title">{resolvedTitle}</h3>
+      {resolvedDesc && <p className="ui-empty-state__description">{resolvedDesc}</p>}
+      {resolvedAction && (
+        <Button variant={actionVariant} onClick={resolvedAction.onClick}>
+          {resolvedAction.label}
         </Button>
       )}
     </div>

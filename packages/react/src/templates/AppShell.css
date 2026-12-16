@@ -211,11 +211,8 @@
 
 @media (max-width: 767px) {
   .ui-form-actions {
-    position: sticky;
-    bottom: 0;
-    background-color: var(--ui-bg-canvas);
     border-top: var(--ui-elevation-0-border);
-    padding: var(--ui-space-12) 0 calc(var(--ui-space-12) + env(safe-area-inset-bottom, 0px));
+    padding: var(--ui-space-16) 0 0;
     flex-direction: column-reverse;
     align-items: stretch;
   }

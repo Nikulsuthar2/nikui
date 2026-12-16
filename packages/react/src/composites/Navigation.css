@@ -242,6 +242,7 @@
   gap: var(--ui-space-8);
   font-family: var(--ui-font-sans);
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .ui-navrail__item {

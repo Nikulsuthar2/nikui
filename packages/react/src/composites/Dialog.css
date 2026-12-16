@@ -55,6 +55,7 @@
   font-family: var(--ui-font-sans);
   max-height: calc(100vh - var(--ui-space-32));
   overflow-y: auto;
+  overscroll-behavior: contain;
   animation: ui-dialog-enter var(--ui-duration-slow) var(--ui-ease-out) forwards;
 }
 

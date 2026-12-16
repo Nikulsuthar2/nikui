@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import '@vibe-ui/theme/tokens.css';
 import {
   AppShell,
   AuthPage,
   Badge,
+  Banner,
   Button,
   Card,
   Checkbox,
+  ColorPicker,
   CommandPalette,
   DashboardPage,
   DetailPage,
@@ -16,12 +18,18 @@ import {
   FormSection,
   Input,
   ListPage,
+  NumberInput,
+  PasswordInput,
+  PhoneInput,
+  RadioCard,
   Select,
   SettingsPage,
   Switch,
   Tabs,
+  ThemeProvider,
   Toaster,
   toast,
+  useTheme,
   type ButtonRadius,
   type NavItem,
   type NavSection,
@@ -45,6 +53,13 @@ import { OverlaysDocs } from './pages/OverlaysDocs';
 import { ContentDataDocs } from './pages/ContentDataDocs';
 import { UtilitiesDocs } from './pages/UtilitiesDocs';
 import { AdvancedDocs } from './pages/AdvancedDocs';
+import { InfrastructureDocs } from './pages/InfrastructureDocs';
+import { ScrollbarsDocs } from './pages/ScrollbarsDocs';
+import { InputExtensionsDocs } from './pages/InputExtensionsDocs';
+import { SelectionContentDocs } from './pages/SelectionContentDocs';
+import { CalendarDocs } from './pages/CalendarDocs';
+import { ColorPickerDocs } from './pages/ColorPickerDocs';
+import { Phase12Docs } from './pages/Phase12Docs';
 
 type AppRoute =
   | '/dashboard'
@@ -53,14 +68,18 @@ type AppRoute =
   | '/settings'
   | '/sign-in'
   | '/docs/foundations'
+  | '/docs/infrastructure'
+  | '/docs/scrollbars'
   | '/docs/button'
   | '/docs/input'
   | '/docs/textarea'
+  | '/docs/input-extensions'
   | '/docs/selection'
   | '/docs/select'
   | '/docs/combobox'
   | '/docs/badge'
   | '/docs/card'
+  | '/docs/selection-content'
   | '/docs/listview'
   | '/docs/table'
   | '/docs/dialog'
@@ -70,7 +89,10 @@ type AppRoute =
   | '/docs/navigation'
   | '/docs/templates'
   | '/docs/utilities'
-  | '/docs/advanced';
+  | '/docs/advanced'
+  | '/docs/calendar'
+  | '/docs/color-picker'
+  | '/docs/phase12';;
 
 function GridIcon() {
   return (
@@ -120,7 +142,7 @@ function LockIcon() {
 
 const NAV_SECTIONS: NavSection[] = [
   {
-    title: 'Acme Workspace',
+    title: 'NIKUI Workspace',
     items: [
       { label: 'Dashboard', icon: <GridIcon />, href: '/dashboard' },
       { label: 'Projects', icon: <FolderIcon />, href: '/projects', badge: 3 },
@@ -132,9 +154,12 @@ const NAV_SECTIONS: NavSection[] = [
     title: 'Primitives',
     items: [
       { label: 'Foundations', icon: <BoxIcon />, href: '/docs/foundations' },
+      { label: 'Infrastructure', icon: <BoxIcon />, href: '/docs/infrastructure' },
+      { label: 'Scrollbars', icon: <BoxIcon />, href: '/docs/scrollbars' },
       { label: 'Button', icon: <BoxIcon />, href: '/docs/button' },
       { label: 'Input', icon: <BoxIcon />, href: '/docs/input' },
       { label: 'Textarea', icon: <BoxIcon />, href: '/docs/textarea' },
+      { label: 'Input Extensions', icon: <BoxIcon />, href: '/docs/input-extensions' },
       { label: 'Checkbox / Radio / Switch', icon: <BoxIcon />, href: '/docs/selection' },
       { label: 'Select', icon: <BoxIcon />, href: '/docs/select' },
       { label: 'Combobox & Tags', icon: <BoxIcon />, href: '/docs/combobox' },
@@ -145,6 +170,7 @@ const NAV_SECTIONS: NavSection[] = [
     title: 'Composites',
     items: [
       { label: 'Card', icon: <BoxIcon />, href: '/docs/card' },
+      { label: 'Cards, Media & Carousel', icon: <BoxIcon />, href: '/docs/selection-content' },
       { label: 'ListView & DetailList', icon: <BoxIcon />, href: '/docs/listview' },
       { label: 'Table, Alert & Avatar', icon: <BoxIcon />, href: '/docs/table' },
       { label: 'Dialog & Sheet', icon: <BoxIcon />, href: '/docs/dialog' },
@@ -155,6 +181,9 @@ const NAV_SECTIONS: NavSection[] = [
       { label: 'Templates', icon: <BoxIcon />, href: '/docs/templates' },
       { label: 'Stepper & Utilities', icon: <BoxIcon />, href: '/docs/utilities' },
       { label: 'Date, Slider & Chart', icon: <BoxIcon />, href: '/docs/advanced' },
+      { label: 'Calendar', icon: <BoxIcon />, href: '/docs/calendar' },
+      { label: 'ColorPicker & Dates', icon: <BoxIcon />, href: '/docs/color-picker' },
+      { label: 'Overlays & Feedback', icon: <BoxIcon />, href: '/docs/phase12' },
     ],
   },
 ];
@@ -173,10 +202,9 @@ const PROJECTS = [
   { id: 'billing-webhooks', name: 'Billing webhooks', updated: 'Updated 3 days ago', tasks: 2, status: 'active' as const, owner: 'Sofia Morales' },
 ];
 
-export default function App() {
+function AppContent() {
   const [route, setRoute] = useState<AppRoute>('/dashboard');
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [shape, setShape] = useState<ButtonRadius>('rounded');
+  const { mode: theme, setMode: setTheme, shape, setShape } = useTheme();
 
   // Workspace demo state
   const [search, setSearch] = useState('');
@@ -184,22 +212,19 @@ export default function App() {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('grid');
   const [inviteOpen, setInviteOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [email, setEmail] = useState('maya.chen@acme.io');
+  const [email, setEmail] = useState('maya.chen@nikui.io');
   const [emailError, setEmailError] = useState(false);
-  const [orgName, setOrgName] = useState('Acme Workspace');
+  const [orgName, setOrgName] = useState('NIKUI Workspace');
   const [orgError, setOrgError] = useState(false);
   const [plan, setPlan] = useState('team');
   const [deployAlerts, setDeployAlerts] = useState(true);
   const [weeklySummary, setWeeklySummary] = useState(true);
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-shape', shape);
-  }, [shape]);
+  const [bannerVisible, setBannerVisible] = useState(true);
+  const [apiSecret, setApiSecret] = useState('sk_live_99482a');
+  const [seatLimit, setSeatLimit] = useState(14);
+  const [onCallPhone, setOnCallPhone] = useState('(415) 555-0142');
+  const [brandHex, setBrandHex] = useState('#0A84FF');
 
   const shapeControl = (
     <Tabs
@@ -219,7 +244,7 @@ export default function App() {
     return (
       <>
         <AuthPage
-          title="Sign in to Acme Workspace"
+          title="Sign in to NIKUI Workspace"
           description="Access projects, billing (#INV-2048), and team settings."
           footerLink={{
             label: 'Back to Dashboard',
@@ -253,16 +278,16 @@ export default function App() {
           </Button>
         </AuthPage>
         <CommandPalette
-        open={paletteOpen}
-        onOpenChange={setPaletteOpen}
-        commands={[
-          { id: 'dash', label: 'Go to Dashboard', shortcut: 'G D', onSelect: () => setRoute('/dashboard') },
-          { id: 'proj', label: 'Go to Projects', shortcut: 'G P', onSelect: () => setRoute('/projects') },
-          { id: 'set', label: 'Go to Settings', shortcut: 'G S', onSelect: () => setRoute('/settings') },
-          { id: 'theme', label: 'Toggle Light / Dark mode', shortcut: 'T', onSelect: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
-        ]}
-      />
-      <Toaster />
+          open={paletteOpen}
+          onOpenChange={setPaletteOpen}
+          commands={[
+            { id: 'dash', label: 'Go to Dashboard', shortcut: 'G D', onSelect: () => setRoute('/dashboard') },
+            { id: 'proj', label: 'Go to Projects', shortcut: 'G P', onSelect: () => setRoute('/projects') },
+            { id: 'set', label: 'Go to Settings', shortcut: 'G S', onSelect: () => setRoute('/settings') },
+            { id: 'theme', label: 'Toggle Light / Dark mode', shortcut: 'T', onSelect: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
+          ]}
+        />
+        <Toaster />
       </>
     );
   }
@@ -284,12 +309,12 @@ export default function App() {
     <>
       <AppShell
         topBar={{
-          title: 'Acme Workspace',
+          title: 'NIKUI Workspace',
           actions: [
             {
               icon: SunMoonIcon,
               label: `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`,
-              onClick: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')),
+              onClick: () => setTheme(theme === 'light' ? 'dark' : 'light'),
             },
           ],
           primaryAction: { label: 'Invite teammate', onClick: () => setInviteOpen(true) },
@@ -337,7 +362,7 @@ export default function App() {
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
           >
             {theme === 'light' ? 'Dark mode' : 'Light mode'}
           </Button>
@@ -347,7 +372,7 @@ export default function App() {
           <DashboardPage
             header={{
               title: 'Dashboard',
-              description: 'Overview for Acme Workspace on the Team plan ($420/month).',
+              description: 'Overview for NIKUI Workspace on the Team plan ($420/month).',
               actions: (
                 <Button variant="secondary" onClick={() => setRoute('/projects')}>
                   View all projects
@@ -382,7 +407,7 @@ export default function App() {
           <ListPage
             header={{
               title: 'Projects',
-              description: 'All active initiatives across Acme Workspace.',
+              description: 'All active initiatives across NIKUI Workspace.',
             }}
             searchValue={search}
             onSearchChange={setSearch}
@@ -487,18 +512,29 @@ export default function App() {
               setSaving(true);
               window.setTimeout(() => {
                 setSaving(false);
-                toast.success('Acme Workspace settings saved');
+                toast.success('NIKUI Workspace settings saved');
               }, 700);
             }}
           >
+            {bannerVisible && (
+              <div style={{ marginBottom: 'var(--ui-space-24)' }}>
+                <Banner
+                  variant="info"
+                  action={{ label: 'View invoice', onClick: () => toast.info('Invoice INV-2048 paid') }}
+                  onDismiss={() => setBannerVisible(false)}
+                >
+                  Team plan renews on January 1, 2027 ($420/month).
+                </Banner>
+              </div>
+            )}
             <SettingsPage
               header={{
                 title: 'Settings',
-                description: 'Configure workspace identity, billing plan, and alert preferences.',
+                description: 'Configure workspace identity, billing plan, security, and brand accent.',
               }}
               sections={[{ title: 'Settings', items: [{ label: 'General', icon: <SettingsIcon />, href: '/settings' }] }]}
               activeSection="/settings"
-              onSectionChange={() => {}}
+              onSectionChange={() => { }}
             >
               <FormSection title="Workspace" description="Shown on invoices such as INV-2048.">
                 <FormRow>
@@ -509,21 +545,59 @@ export default function App() {
                       setOrgName(e.target.value);
                       if (e.target.value.trim()) setOrgError(false);
                     }}
-                    onBlur={() => setOrgError(!orgName.trim())}
+                    onBlur={(e) => setOrgError(!e.target.value.trim())}
                     error={orgError}
                     errorText="Workspace name cannot be empty."
                   />
-                  <Select
-                    label="Billing plan"
-                    value={plan}
-                    onChange={setPlan}
-                    options={[
-                      { value: 'starter', label: 'Starter ($120/mo)' },
-                      { value: 'team', label: 'Team ($420/mo)' },
-                      { value: 'enterprise', label: 'Enterprise (Custom)' },
-                    ]}
+                  <NumberInput
+                    label="Seat limit"
+                    min={1}
+                    max={100}
+                    value={seatLimit}
+                    onChange={setSeatLimit}
                   />
                 </FormRow>
+                <FormRow>
+                  <PhoneInput
+                    label="On-call phone"
+                    value={onCallPhone}
+                    onChange={setOnCallPhone}
+                  />
+                  <PasswordInput
+                    label="Webhook signing secret"
+                    value={apiSecret}
+                    onChange={setApiSecret}
+                  />
+                </FormRow>
+                <ColorPicker
+                  label="Workspace accent"
+                  value={brandHex}
+                  onChange={setBrandHex}
+                />
+              </FormSection>
+
+              <FormSection title="Plan" description="Select the active billing tier.">
+                <div className="docs-card-grid" role="radiogroup" aria-label="Billing plan">
+                  <RadioCard
+                    name="settings-plan"
+                    value="starter"
+                    title="Starter"
+                    price="$120 / mo"
+                    description="Up to 5 seats"
+                    checked={plan === 'starter'}
+                    onChange={() => setPlan('starter')}
+                  />
+                  <RadioCard
+                    name="settings-plan"
+                    value="team"
+                    title="Team"
+                    badge="Active"
+                    price="$420 / mo"
+                    description="Unlimited projects"
+                    checked={plan === 'team'}
+                    onChange={() => setPlan('team')}
+                  />
+                </div>
               </FormSection>
 
               <FormSection title="Notifications" description="Manage automated alerts.">
@@ -540,7 +614,7 @@ export default function App() {
               </FormSection>
 
               <FormActions>
-                <Button variant="secondary" disabled={saving} onClick={() => setOrgName('Acme Workspace')}>
+                <Button variant="secondary" disabled={saving} onClick={() => setOrgName('NIKUI Workspace')}>
                   Reset
                 </Button>
                 <Button type="submit" variant="primary" loading={saving}>
@@ -552,14 +626,18 @@ export default function App() {
         )}
 
         {route === '/docs/foundations' && <FoundationsDocs />}
+        {route === '/docs/infrastructure' && <InfrastructureDocs />}
+        {route === '/docs/scrollbars' && <ScrollbarsDocs />}
         {route === '/docs/button' && <ButtonDocs />}
         {route === '/docs/input' && <InputDocs />}
         {route === '/docs/textarea' && <TextareaDocs />}
+        {route === '/docs/input-extensions' && <InputExtensionsDocs />}
         {route === '/docs/selection' && <SelectionDocs />}
         {route === '/docs/select' && <SelectDocs />}
         {route === '/docs/combobox' && <ComboboxTagsDocs />}
         {route === '/docs/badge' && <BadgeDocs />}
         {route === '/docs/card' && <CardDocs />}
+        {route === '/docs/selection-content' && <SelectionContentDocs />}
         {route === '/docs/listview' && <ListViewDocs />}
         {route === '/docs/table' && <ContentDataDocs />}
         {route === '/docs/dialog' && <DialogDocs />}
@@ -570,13 +648,16 @@ export default function App() {
         {route === '/docs/templates' && <TemplatesDocs />}
         {route === '/docs/utilities' && <UtilitiesDocs />}
         {route === '/docs/advanced' && <AdvancedDocs onOpenPalette={() => setPaletteOpen(true)} />}
+        {route === '/docs/calendar' && <CalendarDocs />}
+        {route === '/docs/color-picker' && <ColorPickerDocs />}
+        {route === '/docs/phase12' && <Phase12Docs />}
       </AppShell>
 
       <Dialog
         open={inviteOpen}
         onOpenChange={setInviteOpen}
         title="Invite teammate"
-        description="Add a member to Acme Workspace."
+        description="Add a member to NIKUI Workspace."
         footer={
           <>
             <Button variant="ghost" onClick={() => setInviteOpen(false)}>
@@ -594,7 +675,7 @@ export default function App() {
           </>
         }
       >
-        <Input label="Work email" placeholder="teammate@acme.io" />
+        <Input label="Work email" placeholder="teammate@NIKUI.io" />
         <Select
           label="Role"
           defaultValue="member"
@@ -612,10 +693,18 @@ export default function App() {
           { id: 'dash', label: 'Go to Dashboard', shortcut: 'G D', onSelect: () => setRoute('/dashboard') },
           { id: 'proj', label: 'Go to Projects', shortcut: 'G P', onSelect: () => setRoute('/projects') },
           { id: 'set', label: 'Go to Settings', shortcut: 'G S', onSelect: () => setRoute('/settings') },
-          { id: 'theme', label: 'Toggle Light / Dark mode', shortcut: 'T', onSelect: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) },
+          { id: 'theme', label: 'Toggle Light / Dark mode', shortcut: 'T', onSelect: () => setTheme(theme === 'light' ? 'dark' : 'light') },
         ]}
       />
       <Toaster />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider defaultShape="rounded" defaultMode="light">
+      <AppContent />
+    </ThemeProvider>
   );
 }

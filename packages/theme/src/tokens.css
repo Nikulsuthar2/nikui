@@ -1,4 +1,13 @@
-:root {
+:root,
+[data-theme='light'],
+[data-mode='light'] {
+  color-scheme: light;
+
+  /* Scrollbar tokens (light) */
+  --scrollbar-thumb: rgba(0, 0, 0, 0.18);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.32);
+  --scrollbar-track: transparent;
+
   /* Semantic palette (light) */
   --ui-bg-canvas: #FFFFFF;
   --ui-bg-subtle: #F5F5F7;
@@ -75,7 +84,14 @@
   --ui-ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
-[data-theme='dark'] {
+[data-theme='dark'],
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.36);
+  --scrollbar-track: transparent;
+
   --ui-bg-canvas: #000000;
   --ui-bg-subtle: #1C1C1E;
   --ui-bg-hover: #2C2C2E;
@@ -122,4 +138,45 @@
 [data-shape='sharp'] {
   --radius-control: 0px;
   --radius-container: 0px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-mode='light']) {
+    color-scheme: dark;
+  }
+}
+
+/* Global scrollbar styles (desktop pointer devices only; touch keeps native overlay scrollbars) */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border: none;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 }

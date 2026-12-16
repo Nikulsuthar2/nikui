@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '../primitives/Button';
+import { Portal } from '../primitives/Infrastructure';
 import './Toast.css';
 
 export type ToastVariant = 'success' | 'error' | 'info';
@@ -171,51 +172,53 @@ export function Toaster() {
   if (items.length === 0) return null;
 
   return (
-    <div className="ui-toaster" aria-label="Notifications">
-      {items.map((item) => (
-        <div
-          key={item.id}
-          role={item.variant === 'error' ? 'alert' : 'status'}
-          aria-live={item.variant === 'error' ? 'assertive' : 'polite'}
-          className={`ui-toast ui-toast--${item.variant}`}
-          data-leaving={item.leaving ? 'true' : undefined}
-          onMouseEnter={() => pauseDismiss(item.id)}
-          onMouseLeave={() => scheduleDismiss(item)}
-          onFocus={() => pauseDismiss(item.id)}
-          onBlur={() => scheduleDismiss(item)}
-        >
-          <span className="ui-toast__icon">
-            <ToastIcon variant={item.variant} />
-          </span>
-          <div className="ui-toast__content">
-            <p className="ui-toast__title">{item.title}</p>
-            {item.description && (
-              <p className="ui-toast__description">{item.description}</p>
-            )}
-          </div>
-          <div className="ui-toast__actions">
-            {item.action && (
+    <Portal>
+      <div className="ui-toaster" aria-label="Notifications">
+        {items.map((item) => (
+          <div
+            key={item.id}
+            role={item.variant === 'error' ? 'alert' : 'status'}
+            aria-live={item.variant === 'error' ? 'assertive' : 'polite'}
+            className={`ui-toast ui-toast--${item.variant}`}
+            data-leaving={item.leaving ? 'true' : undefined}
+            onMouseEnter={() => pauseDismiss(item.id)}
+            onMouseLeave={() => scheduleDismiss(item)}
+            onFocus={() => pauseDismiss(item.id)}
+            onBlur={() => scheduleDismiss(item)}
+          >
+            <span className="ui-toast__icon">
+              <ToastIcon variant={item.variant} />
+            </span>
+            <div className="ui-toast__content">
+              <p className="ui-toast__title">{item.title}</p>
+              {item.description && (
+                <p className="ui-toast__description">{item.description}</p>
+              )}
+            </div>
+            <div className="ui-toast__actions">
+              {item.action && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    item.action?.onClick();
+                    toast.dismiss(item.id);
+                  }}
+                >
+                  {item.action.label}
+                </Button>
+              )}
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => {
-                  item.action?.onClick();
-                  toast.dismiss(item.id);
-                }}
-              >
-                {item.action.label}
-              </Button>
-            )}
-            <Button
-              variant="ghost"
-              size="sm"
-              leadingIcon={<CloseIcon />}
-              aria-label="Dismiss notification"
-              onClick={() => toast.dismiss(item.id)}
-            />
+                leadingIcon={<CloseIcon />}
+                aria-label="Dismiss notification"
+                onClick={() => toast.dismiss(item.id)}
+              />
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </Portal>
   );
 }

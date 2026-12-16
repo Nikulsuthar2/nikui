@@ -4,6 +4,7 @@ import { Input } from '../primitives/Input';
 import { ErrorText } from '../primitives/Primitives';
 import { Kbd, Progress } from '../primitives/Utilities';
 import { Dialog } from './Dialog';
+import { Calendar } from './Calendar';
 import { ListItem, ListView } from './ListView';
 import { Popover } from './Overlays';
 import './AdvancedControls.css';
@@ -164,27 +165,6 @@ export function FileUpload({
    DatePicker & DateRangePicker
    ========================================================================== */
 
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-
-function buildMonthDays(year: number, month: number) {
-  const firstDay = new Date(year, month, 1).getDay();
-  const totalDays = new Date(year, month + 1, 0).getDate();
-  const cells: Array<Date | null> = Array.from({ length: firstDay }, () => null);
-  for (let d = 1; d <= totalDays; d++) {
-    cells.push(new Date(year, month, d));
-  }
-  return cells;
-}
-
-function sameDay(a?: Date | null, b?: Date | null) {
-  return (
-    Boolean(a && b) &&
-    a!.getFullYear() === b!.getFullYear() &&
-    a!.getMonth() === b!.getMonth() &&
-    a!.getDate() === b!.getDate()
-  );
-}
-
 export function DatePicker({
   label,
   value,
@@ -194,12 +174,7 @@ export function DatePicker({
   value?: Date | null;
   onChange: (date: Date) => void;
 }) {
-  const today = new Date();
-  const [viewDate, setViewDate] = useState(value ?? today);
   const [open, setOpen] = useState(false);
-
-  const days = buildMonthDays(viewDate.getFullYear(), viewDate.getMonth());
-  const monthLabel = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
   return (
     <Popover
@@ -211,62 +186,14 @@ export function DatePicker({
         </Button>
       }
     >
-      <div
-        className="ui-calendar"
-        onKeyDown={(e) => {
-          if (e.key === 'PageUp') {
-            e.preventDefault();
-            setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1));
-          } else if (e.key === 'PageDown') {
-            e.preventDefault();
-            setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1));
-          }
+      <Calendar
+        mode="single"
+        value={value}
+        onChange={(d: Date) => {
+          onChange(d);
+          setOpen(false);
         }}
-      >
-        <div className="ui-calendar__header">
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label="Previous month"
-            onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1))}
-          >
-            ‹
-          </Button>
-          <span>{monthLabel}</span>
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label="Next month"
-            onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1))}
-          >
-            ›
-          </Button>
-        </div>
-        <div className="ui-calendar__grid">
-          {WEEKDAYS.map((w) => (
-            <span key={w} className="ui-calendar__weekday">{w}</span>
-          ))}
-          {days.map((d, idx) =>
-            d ? (
-              <button
-                key={d.toISOString()}
-                type="button"
-                className="ui-calendar__day"
-                data-today={sameDay(d, today) ? 'true' : undefined}
-                data-selected={sameDay(d, value) ? 'true' : undefined}
-                onClick={() => {
-                  onChange(d);
-                  setOpen(false);
-                }}
-              >
-                {d.getDate()}
-              </button>
-            ) : (
-              <span key={`empty-${idx}`} />
-            )
-          )}
-        </div>
-      </div>
+      />
     </Popover>
   );
 }
@@ -282,12 +209,7 @@ export function DateRangePicker({
   end?: Date | null;
   onChange: (range: { start: Date; end: Date | null }) => void;
 }) {
-  const today = new Date();
-  const [viewDate, setViewDate] = useState(start ?? today);
   const [open, setOpen] = useState(false);
-
-  const days = buildMonthDays(viewDate.getFullYear(), viewDate.getMonth());
-  const monthLabel = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
   const format = (d: Date) =>
     d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -302,59 +224,14 @@ export function DateRangePicker({
         </Button>
       }
     >
-      <div className="ui-calendar">
-        <div className="ui-calendar__header">
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label="Previous month"
-            onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1))}
-          >
-            ‹
-          </Button>
-          <span>{monthLabel}</span>
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label="Next month"
-            onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1))}
-          >
-            ›
-          </Button>
-        </div>
-        <div className="ui-calendar__grid">
-          {WEEKDAYS.map((w) => (
-            <span key={w} className="ui-calendar__weekday">{w}</span>
-          ))}
-          {days.map((d, idx) => {
-            if (!d) return <span key={`empty-${idx}`} />;
-            const isSel = sameDay(d, start) || sameDay(d, end);
-            const inRange = Boolean(start && end && d > start && d < end);
-            return (
-              <button
-                key={d.toISOString()}
-                type="button"
-                className="ui-calendar__day"
-                data-today={sameDay(d, today) ? 'true' : undefined}
-                data-selected={isSel ? 'true' : undefined}
-                data-in-range={inRange ? 'true' : undefined}
-                onClick={() => {
-                  if (!start || (start && end)) {
-                    onChange({ start: d, end: null });
-                  } else if (d >= start) {
-                    onChange({ start, end: d });
-                    setOpen(false);
-                  } else {
-                    onChange({ start: d, end: null });
-                  }
-                }}
-              >
-                {d.getDate()}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <Calendar
+        mode="range"
+        value={{ start: start ?? null, end: end ?? null }}
+        onChange={(next: { start: Date; end: Date | null }) => {
+          onChange(next);
+          if (next.start && next.end) setOpen(false);
+        }}
+      />
     </Popover>
   );
 }

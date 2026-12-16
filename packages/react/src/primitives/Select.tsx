@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { Portal } from './Infrastructure';
 import { ErrorText } from './Button';
 import type { InputRadius, InputSize, InputVisualState } from './Input';
 import './Input.css';
@@ -326,9 +326,11 @@ export function Select({
       data-state={forcedState && forcedState !== 'default' ? forcedState : undefined}
       onKeyDown={handleKeyDown}
     >
-      <label htmlFor={triggerId} className="ui-input-label">
-        {label}
-      </label>
+      {label && (
+        <label htmlFor={triggerId} className="ui-input-label">
+          {label}
+        </label>
+      )}
 
       <div ref={controlWrapRef} className="ui-input-control-wrap">
         <button
@@ -367,8 +369,8 @@ export function Select({
               {menuContent.props.children}
             </div>
           )
-        : typeof document !== 'undefined' && menuContent
-        ? createPortal(menuContent, document.body)
+        : menuContent
+        ? <Portal>{menuContent}</Portal>
         : null}
 
       {error && errorText ? (

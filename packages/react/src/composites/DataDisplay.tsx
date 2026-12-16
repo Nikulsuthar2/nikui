@@ -11,6 +11,10 @@ export interface PaginationProps {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  variant?: 'default' | 'compact' | 'cursor';
+  hasMore?: boolean;
+  loading?: boolean;
+  onLoadMore?: () => void;
   className?: string;
 }
 
@@ -18,8 +22,61 @@ export function Pagination({
   page,
   totalPages,
   onPageChange,
+  variant = 'default',
+  hasMore = true,
+  loading = false,
+  onLoadMore,
   className = '',
 }: PaginationProps) {
+  if (variant === 'cursor') {
+    if (!hasMore) return null;
+    return (
+      <nav aria-label="Pagination" className={`ui-pagination ${className}`.trim()}>
+        <Button
+          variant="ghost"
+          size="sm"
+          loading={loading}
+          onClick={onLoadMore}
+        >
+          Load more
+        </Button>
+      </nav>
+    );
+  }
+
+  if (variant === 'compact') {
+    return (
+      <nav aria-label="Pagination" className={`ui-pagination ${className}`.trim()}>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={page <= 1}
+          onClick={() => onPageChange(page - 1)}
+        >
+          Previous
+        </Button>
+        <span
+          aria-live="polite"
+          style={{
+            fontSize: 'var(--ui-font-size-13)',
+            color: 'var(--ui-text-secondary)',
+            padding: '0 var(--ui-space-8)',
+          }}
+        >
+          Page {page} of {totalPages}
+        </span>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={page >= totalPages}
+          onClick={() => onPageChange(page + 1)}
+        >
+          Next
+        </Button>
+      </nav>
+    );
+  }
+
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (

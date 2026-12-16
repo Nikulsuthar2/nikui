@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { Portal } from './Infrastructure';
 import { ErrorText, HelperText } from './Primitives';
 import type { InputRadius, InputSize } from './Input';
 import type { SelectOption } from './Select';
@@ -183,10 +183,8 @@ export function Combobox({
         />
       </div>
 
-      {isOpen &&
-        menuPosition &&
-        typeof document !== 'undefined' &&
-        createPortal(
+      {isOpen && menuPosition && (
+        <Portal>
           <div
             ref={menuRef}
             className="ui-select-menu ui-select-menu--portal"
@@ -226,9 +224,9 @@ export function Combobox({
                 ))
               )}
             </ul>
-          </div>,
-          document.body
-        )}
+          </div>
+        </Portal>
+      )}
 
       {error && errorText ? (
         <ErrorText id={errorId}>{errorText}</ErrorText>

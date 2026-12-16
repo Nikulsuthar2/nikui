@@ -1,0 +1,187 @@
+/* CodeBlock, MediaImage, Prose, Carousel — tokens only */
+
+.ui-codeblock {
+  position: relative;
+  background-color: var(--ui-bg-subtle);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-container);
+  padding: var(--ui-space-16);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-font-size-13);
+  line-height: var(--ui-line-height-18);
+  color: var(--ui-text-primary);
+  overflow-x: auto;
+}
+
+.ui-codeblock__copy {
+  position: absolute;
+  top: var(--ui-space-8);
+  right: var(--ui-space-8);
+}
+
+.ui-codeblock__pre {
+  margin: 0;
+  padding-right: var(--ui-space-48);
+  font-family: inherit;
+}
+
+.ui-codeblock__line {
+  display: flex;
+  gap: var(--ui-space-16);
+}
+
+.ui-codeblock__ln {
+  user-select: none;
+  color: var(--ui-text-secondary);
+  min-width: var(--ui-space-24);
+  text-align: right;
+}
+
+/* MediaImage */
+.ui-media-frame {
+  overflow: hidden;
+  border: var(--ui-elevation-0-border);
+  background-color: var(--ui-bg-subtle);
+}
+
+.ui-media-frame--container {
+  border-radius: var(--radius-container);
+}
+
+.ui-media-frame--control {
+  border-radius: var(--radius-control);
+}
+
+.ui-media-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-8);
+  width: 100%;
+  height: 100%;
+  padding: var(--ui-space-16);
+  color: var(--ui-text-secondary);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-13);
+  text-align: center;
+}
+
+/* Prose */
+.ui-prose {
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-font-size-16);
+  line-height: 1.6;
+  color: var(--ui-text-primary);
+  max-width: 68ch;
+}
+
+.ui-prose h1 {
+  font-size: var(--ui-font-size-24);
+  line-height: var(--ui-line-height-24);
+  font-weight: var(--ui-font-weight-semibold);
+  margin: var(--ui-space-24) 0 var(--ui-space-12);
+}
+
+.ui-prose h2 {
+  font-size: var(--ui-font-size-20);
+  line-height: var(--ui-line-height-20);
+  font-weight: var(--ui-font-weight-semibold);
+  margin: var(--ui-space-24) 0 var(--ui-space-8);
+}
+
+.ui-prose h3 {
+  font-size: var(--ui-font-size-18);
+  line-height: var(--ui-line-height-18);
+  font-weight: var(--ui-font-weight-semibold);
+  margin: var(--ui-space-16) 0 var(--ui-space-8);
+}
+
+.ui-prose p {
+  margin: 0 0 var(--ui-space-16);
+}
+
+.ui-prose ul,
+.ui-prose ol {
+  margin: 0 0 var(--ui-space-16);
+  padding-left: var(--ui-space-24);
+}
+
+.ui-prose blockquote {
+  margin: 0 0 var(--ui-space-16);
+  padding-left: var(--ui-space-16);
+  border-left: calc(var(--ui-space-4) / 2) solid var(--ui-border);
+  color: var(--ui-text-secondary);
+}
+
+.ui-prose code {
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-font-size-13);
+  background-color: var(--ui-bg-subtle);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-control);
+  padding: calc(var(--ui-space-4) / 2) var(--ui-space-4);
+}
+
+/* Carousel */
+.ui-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-12);
+  width: 100%;
+}
+
+.ui-carousel__viewport {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  border-radius: var(--radius-container);
+  border: var(--ui-elevation-0-border);
+  background-color: var(--ui-bg-canvas);
+}
+
+.ui-carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  padding: var(--ui-space-24);
+}
+
+.ui-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-12);
+}
+
+.ui-carousel__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-8);
+}
+
+.ui-carousel__dot {
+  width: var(--ui-space-8);
+  height: var(--ui-space-8);
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--ui-border);
+  cursor: pointer;
+}
+
+.ui-carousel__dot[aria-current='true'] {
+  background-color: var(--ui-accent);
+}
+
+.ui-carousel__dot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-carousel__viewport {
+    scroll-behavior: auto;
+  }
+}

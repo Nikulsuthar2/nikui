@@ -480,3 +480,279 @@ on desktop, stacked below on mobile. 24px bottom spacing.
 9. AppShell, PageHeader, templates, form patterns.
 10. Stepper, Accordion, Progress, StatCard, Breadcrumb, Kbd, Toggle.
 11. DatePicker, Slider, FileUpload, chart wrappers, CommandPalette.
+
+
+
+## 12. Additional components
+
+All components in this section follow the rules in sections 1 to 10. Where a
+component is built from an existing one, reuse that component's tokens and
+behavior and do not restyle it.
+
+### 12.1 Infrastructure
+
+**Theme provider**
+- Sets `data-shape` (capsule | rounded | square | sharp) and light or dark mode
+  on the root element, in one place.
+- Exposes a `useTheme()` hook with `shape`, `setShape`, `mode`, and `setMode`.
+- Stores the choice only when the consuming app asks for persistence. The
+  library itself never writes to storage.
+- Respects `prefers-color-scheme` when no mode is set.
+
+**Container**
+- Centered wrapper with the AppShell gutters (16 / 24 / 32px by breakpoint).
+- Max width prop: `page` (1120px), `form` (720px), `narrow` (400px), `full`.
+- Pages use Container instead of setting their own gutters.
+
+**Section**
+- Vertical block with 32px top and bottom spacing (16px on mobile).
+- Optional title and description, using the same type as FormSection.
+
+**AspectRatio**
+- Locks a child to a ratio: `1:1`, `4:3`, `16:9`, `3:2`.
+- Uses CSS `aspect-ratio`. Children fill the box with `object-fit: cover`.
+
+**VisuallyHidden**
+- Hides text visually but keeps it in the accessibility tree.
+- Used for icon-only button labels and clear buttons, alongside `aria-label`.
+
+**Portal and FocusScope**
+- Internal helpers used by Dialog, Sheet, Popover, DropdownMenu, Toast, and
+  Tooltip. Portal renders at the document body. FocusScope traps and restores
+  focus. Both are shared and never duplicated.
+
+### 12.2 Form controls
+
+**SearchInput**
+- Input with a leading search icon (16px, `text-secondary`) and a clear button
+  that appears when the field has a value.
+- Escape clears the value. Enter fires `onSubmit`.
+- `aria-label` defaults to "Search" when no label is given. Role is `searchbox`.
+- Anti-patterns: a search icon on the right, a separate submit button in the field.
+
+**PasswordInput**
+- Input with a trailing show/hide ghost icon button.
+- Toggle has `aria-label` "Show password" or "Hide password" and `aria-pressed`.
+- Field type switches between `password` and `text`. Focus stays in the field
+  after toggling.
+- Anti-patterns: a visible toggle label such as "Show" as plain text in the
+  field, clearing the value on toggle.
+
+**NumberInput**
+- Input with stacked increment and decrement icon buttons on the right edge, or
+  a left and right pair for the `inline` variant.
+- Props: `min`, `max`, `step`, `precision`, `value`, `onChange`.
+- Holding a stepper repeats after 400ms. Arrow Up and Down change the value by
+  one step. Out-of-range values show ErrorText on blur, not while typing.
+- Buttons have `aria-label` "Increase" and "Decrease" and disable at limits.
+
+**RangeInput**
+- Two NumberInputs side by side with an en dash separator, under one shared Label.
+- Enforces `min <= max`. Invalid order sets error on the second field.
+- Used with DateRangePicker and price filters.
+
+**OTPInput**
+- A row of single-character boxes, 44px square, `radius-control`, 1px `border`.
+- Props: `length` (4 to 8), `value`, `onChange`, `onComplete`, `error`.
+- Typing advances focus. Backspace on an empty box moves back and clears it.
+  Arrow keys move between boxes. Paste fills all boxes.
+- The group has `role="group"` with `aria-label`. Each box has its own
+  `aria-label` such as "Digit 1 of 6".
+- Error sets `aria-invalid` on each box and shows ErrorText below the row.
+
+**PhoneInput**
+- A country code Select (compact, 96px) and a number Input, joined visually
+  with a shared border and one Label above.
+- Keyboard and error behavior follow Select and Input.
+
+**RadioCard and CheckboxCard**
+- Card with the Radio or Checkbox control in the top-right corner. Whole card
+  is the hit area.
+- Selected card: 1px `accent` border and `accent-subtle` background. This is
+  the one exception to "blue only on the control," and only for selection cards.
+- Props: `value`, `title`, `description`, `price`, `disabled`, `badge`.
+- Used for plan pickers such as "Starter", "Team", and "Enterprise".
+- Keyboard follows RadioGroup (arrows move, Space selects) or Checkbox behavior.
+
+**ColorPicker**
+- Trigger: a 32px swatch with `radius-control` and a 1px `border`, plus the hex
+  value as text beside it.
+- Popover (floating, `radius-container`) containing:
+  - Saturation and brightness area, 200px square, with a draggable thumb.
+  - Hue slider (Slider component, full-spectrum track) and an optional alpha slider.
+  - Hex input (Input component) and a row of 8 preset swatches.
+- Props: `value`, `onChange`, `presets`, `showAlpha`, `format` (hex | rgb | hsl).
+- Keyboard: the area is a two-dimensional slider. Arrow keys move by 1%,
+  Shift+Arrow by 10%. Escape closes and returns focus to the trigger.
+- The area and hue slider expose `role="slider"` with `aria-valuetext`.
+- Anti-patterns: a native `<input type="color">` in place of the picker, swatches
+  without a hex label, presets that are not in the palette without a note.
+
+### 12.3 Display and content
+
+**Image / Media**
+- Frame uses `radius-container` or `radius-control` (prop). Wrapped in
+  AspectRatio. `object-fit: cover`.
+- Loading state uses Skeleton. Failed loading shows a neutral fallback with
+  a 32px icon and optional alt-text caption. Never a broken image icon.
+- `alt` is required. Decorative images pass `alt=""` explicitly.
+
+**Rating**
+- Five stars (or dots) at 16px, `accent` fill for filled values. Half values
+  supported with a clipped fill.
+- Interactive mode is a radio group with arrow keys. Read-only mode has
+  `role="img"` and an `aria-label` such as "Rated 4.5 out of 5".
+- Shows the numeric value and review count as HelperText when `showValue` is set.
+
+**Calendar**
+- Month grid only, no popover. Prev and next month ghost buttons, month and year
+  heading 14px 600.
+- Day cells 36px, `radius-control`. Selected: `text-primary` fill with white
+  text. Today: 1px `border` ring. Range: `accent-subtle` between endpoints.
+- Keyboard: arrows move by day, PageUp and PageDown by month, Home and End to
+  week start and end, Enter or Space selects.
+- Props: `mode` (single | range), `value`, `onChange`, `disabledDates`, `minDate`,
+  `maxDate`, `weekStartsOn`.
+- DatePicker and DateRangePicker wrap Calendar in a Popover. Build them after
+  Calendar is approved.
+
+**Carousel**
+- Slides in a horizontal scroll container with scroll snap. Previous and next
+  ghost buttons with `aria-label`. Dot indicators are buttons with
+  `aria-label` "Go to slide N".
+- Autoplay is off by default. When enabled, it pauses on hover and focus and
+  stops under reduced motion.
+- Region has `role="region"` and `aria-roledescription="carousel"`.
+
+**Code block**
+- Monospace, `bg-subtle`, 1px `border`, `radius-container`, 13px text, 16px padding.
+- Copy button as an icon-only ghost button in the top right, with `aria-label`
+  "Copy code". Shows a check icon for 1.5s after copying.
+- Optional line numbers in `text-secondary`. Horizontal scroll inside the block.
+- No syntax-highlight colors beyond the neutral scale and `accent` for keywords.
+
+**Markdown / Prose**
+- Styles for headings (18, 20, 24px, 600), paragraphs (16px, 1.6 line height),
+  lists, blockquotes (left `border`), inline code (Kbd-style chip), code blocks
+  (Code block component), tables (Table component), and links (Link component).
+- Max line length 68 characters for body text.
+
+**Link**
+- Inline link in `accent` text, underline on hover. Focus uses the focus-ring.
+- External links add a 12px external icon and `rel="noopener noreferrer"`.
+  Visually hidden text "(opens in new tab)" is added for screen readers.
+
+**Status indicator**
+- 8px dot plus a 13px label. Variants: online (`success`), offline
+  (`text-secondary`), syncing (`accent`, with a slow pulse that stops under
+  reduced motion), error (`danger`).
+- Non-interactive. Label is always visible, so color is never the only signal.
+
+**Upload progress row**
+- A ListItem with the file name, size, a **Upload progress row**
+- A ListItem with the file name, size, a 4px Progress bar, and a trailing
+  icon-only cancel or retry button.
+- Error shows ErrorText on the row. Retry replaces cancel while in error.
+
+### 12.4 Feedback and overlays
+
+**Banner with dismiss**
+- Full-width variant of Alert, pinned under the TopBar. 44px min height.
+- Dismiss is an icon-only ghost button with `aria-label` "Dismiss banner".
+  Dismissed state is held by the app, not the library.
+- Anti-patterns: banners stacked more than one deep, banners that cover content
+  without a dismiss.
+
+**Empty state variants**
+- **No results**: search icon, title "No matches for '<query>'", description
+  with a suggestion, and a ghost "Clear filters" action.
+- **Error page**: alert icon, title, one sentence, and a primary "Try again" action.
+- Both use the EmptyState layout from section 8.
+
+**HoverCard**
+- A richer Tooltip that opens a Card-style preview on hover or focus after 500ms.
+  Contains a short profile or link preview. Closes on blur, Escape, and pointer leave.
+- The trigger is a link or button, so keyboard users reach the preview with Tab.
+
+**Bottom action sheet**
+- Sheet anchored to the bottom on mobile. A list of ListItem actions, a
+  divider, and a full-width "Cancel" ghost button at the bottom.
+- Destructive actions use `danger` text. Only one per sheet.
+
+**Menubar**
+- Desktop-style bar with File, Edit, View, and similar menus, each a DropdownMenu.
+- Arrow keys move between menu triggers when a menu is open. Shortcut hints use Kbd.
+- Shown only at 1200px and up, in place of the SideNav's top area when enabled.
+
+**Pagination variants**
+- **compact**: "Page 3 of 12" with previous and next ghost buttons, for mobile.
+- **cursor**: a single "Load more" ghost button with a Spinner while loading.
+  Sets `aria-busy` on the list while loading.
+
+**Command search results**
+- The result row used in CommandPalette. Built from ListItem in compact density,
+  with a leading icon, title, description, and a trailing Kbd shortcut.
+- Groups have a 12px uppercase header in `text-secondary`.
+
+### 12.5 Updated build order (add to section 11)
+
+12. Infrastructure: Theme provider, Container, Section, AspectRatio,
+    VisuallyHidden, Portal and FocusScope (verify they exist).
+13. SearchInput, PasswordInput, NumberInput, RangeInput, OTPInput, PhoneInput.
+14. RadioCard, CheckboxCard, Rating, Link, Code block, Status indicator.
+15. Image / Media, Carousel, Calendar, Markdown / Prose.
+16. Slider (if not yet built), then ColorPicker.
+17. DatePicker and DateRangePicker (on top of Calendar and Popover).
+18. HoverCard, Menubar, bottom action sheet, pagination variants, Banner with
+    dismiss, empty state variants, upload progress row, command search results.
+
+
+## 13. Scrollbars
+
+### 13.1 Principle
+Scrollbars belong to the system. They are quiet, neutral, and match the current
+mode. A native white scrollbar on a dark surface is a bug.
+
+### 13.2 Color scheme (the root cause)
+- The root element declares its color scheme. Light mode uses `color-scheme: light`.
+  Dark mode uses `color-scheme: dark`. Browsers draw native scrollbars, form
+  controls, and default backgrounds from this value.
+- The color scheme follows the same rule as the theme provider: `data-mode` on
+  the root wins, and `prefers-color-scheme` applies only when no mode is set.
+
+### 13.3 Scrollbar tokens
+```
+Light mode
+  scrollbar-thumb         rgba(0, 0, 0, 0.18)
+  scrollbar-thumb-hover   rgba(0, 0, 0, 0.32)
+  scrollbar-track         transparent
+
+Dark mode
+  scrollbar-thumb         rgba(255, 255, 255, 0.22)
+  scrollbar-thumb-hover   rgba(255, 255, 255, 0.36)
+  scrollbar-track         transparent
+```
+
+### 13.4 Sizing and shape
+- Width 10px (vertical) and 10px (horizontal). Thumb has a 3px transparent
+  border with `background-clip: padding-box`, so it looks inset, and fully rounded.
+- Track is always transparent. No track background, no border.
+- Corner (where horizontal and vertical meet) is transparent.
+- Thumb is visible at rest at reduced opacity and darkens on hover. Never hidden
+  on desktop, so users can always see that content scrolls.
+
+### 13.5 Scroll containers
+- The main region of AppShell is the only page-level scroll container.
+- Inside components, scrolling is allowed only in these places: Select menu,
+  Table body, Code block, Drawer and Sheet content, Dialog body on short screens,
+  and Carousel.
+- Every scroll container inside a Dialog, Sheet, Popover, or Drawer uses
+  `overscroll-behavior: contain`, so scrolling the panel doesn't scroll the page.
+- Scroll containers never nest more than one level deep.
+
+### 13.6 Anti-patterns
+- Native white scrollbars on dark surfaces
+- Scrollbars hidden entirely on desktop
+- Thick (15px+) default scrollbars inside components
+- Colored or gradient scrollbar thumbs
+- Nested scroll areas inside scroll areas

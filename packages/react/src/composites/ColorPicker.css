@@ -1,0 +1,113 @@
+/* ColorPicker — strictly derived from semantic tokens */
+
+.ui-color-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-8);
+  min-height: calc(var(--ui-space-32) + var(--ui-space-4));
+  padding: var(--ui-space-4) var(--ui-space-12) var(--ui-space-4) var(--ui-space-4);
+  border: var(--ui-elevation-0-border);
+  border-radius: var(--radius-control);
+  background-color: var(--ui-bg-canvas);
+  color: var(--ui-text-primary);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-font-size-13);
+  cursor: pointer;
+}
+
+.ui-color-trigger:hover {
+  border-color: var(--ui-text-secondary);
+}
+
+.ui-color-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-color-swatch-preview {
+  width: var(--ui-space-32);
+  height: var(--ui-space-32);
+  border-radius: var(--radius-control);
+  border: var(--ui-elevation-0-border);
+  flex-shrink: 0;
+}
+
+.ui-color-popover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-12);
+  width: 224px;
+}
+
+.ui-color-area {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-control);
+  border: var(--ui-elevation-0-border);
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+}
+
+.ui-color-area:focus-visible {
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
+
+.ui-color-area-sat {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to right, #ffffff, transparent);
+}
+
+.ui-color-area-val {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top, #000000, transparent);
+}
+
+.ui-color-thumb {
+  position: absolute;
+  width: var(--ui-space-12);
+  height: var(--ui-space-12);
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: var(--ui-elevation-2-shadow);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ui-color-hue .ui-slider {
+  background: linear-gradient(
+    to right,
+    #ff0000 0%,
+    #ffff00 17%,
+    #00ff00 33%,
+    #00ffff 50%,
+    #0000ff 67%,
+    #ff00ff 83%,
+    #ff0000 100%
+  ) !important;
+}
+
+.ui-color-presets {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--ui-space-4);
+}
+
+.ui-color-preset-btn {
+  width: var(--ui-space-24);
+  height: var(--ui-space-24);
+  padding: 0;
+  border-radius: var(--radius-control);
+  border: var(--ui-elevation-0-border);
+  cursor: pointer;
+}
+
+.ui-color-preset-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--ui-space-4) * 0.75) var(--ui-focus-ring);
+}
